@@ -1,0 +1,106 @@
+name: Night Crew
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      pull_the_plug:
+        description: "Pull-the-plug demo: SIGKILL the crew mid-step, then restart it"
+        type: boolean
+        default: false
+      plug_at:
+        description: "Agent to kill in the middle of"
+        type: choice
+        default: fixer
+        options: [scout, triage, fixer, gatekeeper, reporter]
+      dry_run:
+        description: "Skip Tirion, pushes and pull requests"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: night-crew
+  cancel-in-progress: false
+
+jobs:
+  shift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+    env:
+      CREW_STATE_DIR: ${{ github.workspace }}/../crew-state
+      CREW_STATE_PUSH: "1"
+      NODE_NO_WARNINGS: "1"
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Omega
+        run: npm ci
+
+      - name: Install Tirion
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/tirion-install.sh" https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh
+          sh "$RUNNER_TEMP/tirion-install.sh"
+          mkdir -p "$HOME/.tirion/config"
+          cp .github/tirion-user-settings.toml "$HOME/.tirion/config/user-settings.toml"
+          "$HOME/.local/bin/tirion" --version
+
+      - name: Restore crew state (state branch)
+        run: |
+          git config --global user.name "night-crew[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin state; then
+            git worktree add -B state "$CREW_STATE_DIR" origin/state
+          else
+            git worktree add --orphan -b state "$CREW_STATE_DIR"
+          fi
+          ls -la "$CREW_STATE_DIR"
+
+      - name: Run one crew cycle
+        if: ${{ !inputs.pull_the_plug }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CREW_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: npm run crew
+
+      - name: Pull-the-plug test (kill mid-step, restart, resume)
+        if: ${{ inputs.pull_the_plug }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CREW_DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          CREW_PLUG_AT: ${{ inputs.plug_at }}
+        run: npm run crew:pull-the-plug
+
+      - name: Save state and publish the run log
+        if: ${{ always() }}
+        run: |
+          cd "$CREW_STATE_DIR"
+          git add -A
+          git commit -q -m "state: shift ${GITHUB_RUN_ID}" || true
+          git push -q origin HEAD:state
+          cd "$GITHUB_WORKSPACE"
+          git checkout -q -B main origin/main
+          git pull -q --rebase origin main
+          mkdir -p runs reports
+          cp -r "$CREW_STATE_DIR"/runs/. runs/ 2>/dev/null || true
+          cp -r "$CREW_STATE_DIR"/reports/. reports/ 2>/dev/null || true
+          git add runs reports
+          git commit -q -m "chore(runs): night crew log for run ${GITHUB_RUN_ID}" || exit 0
+          git push -q origin HEAD:main

@@ -1,0 +1,5 @@
+# Tirion provider profile used by the Fixer agent on GitHub Actions.
+# The key is read from the OPENROUTER_API_KEY environment variable (an Actions secret); it is never stored here.
+[provider_profiles.openrouter]
+service = "openrouter"
+authentication = { primary = { source = "environment", name = "OPENROUTER_API_KEY" } }

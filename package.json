@@ -1,0 +1,18 @@
+{
+  "name": "nightshift-tech-debt-crew",
+  "version": "0.1.0",
+  "description": "Omega agent crew that fixes safe SonarQube issues overnight with Tirion, merging only when the quality gate passes.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "crew": "node src/crew/index.mjs",
+    "crew:pull-the-plug": "node src/crew/pull-the-plug.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.4.2"
+  }
+}
