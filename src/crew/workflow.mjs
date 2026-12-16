@@ -17,7 +17,7 @@ import { fixIssues } from "./agents/fixer.mjs";
 import { gatekeep } from "./agents/gatekeeper.mjs";
 import { report } from "./agents/reporter.mjs";
 import { scout } from "./agents/scout.mjs";
-import { triage } from "./agents/triage.mjs";
+import { triageAgent } from "./agents/triage.mjs";
 import { config } from "./config.mjs";
 import { logEvent } from "./runlog.mjs";
 import { loadJournal, saveCheckpoint } from "./state.mjs";
@@ -49,15 +49,15 @@ function crewTool(name, description, inputSchema, work) {
 export function crewTools() {
   return [
     crewTool("scout", "Read open SonarQube Cloud issues and the main quality gate.", {}, () => scout()),
-    crewTool("triage", "Keep only safe, mechanical fixes.", { issues: { type: "array" } }, ({ issues }) => {
-      const result = triage(issues, { journal: loadJournal(), limit: config.maxFixesPerCycle, targetPrefix: process.env.CREW_TARGET_PREFIX ?? "src/sample/" });
+    crewTool("triage", "Rule gate, then the Triage model reviews each allowed issue (downgrade only).", { issues: { type: "array" } }, async ({ issues }) => {
+      const result = await triageAgent(issues, { journal: loadJournal(), limit: config.maxFixesPerCycle, targetPrefix: process.env.CREW_TARGET_PREFIX ?? "src/sample/" });
       const skippedByReason = countBy(result.skipped, "reason");
-      logEvent("triage", "issues.sorted", { selected: result.selected.map((i) => i.key), summary: `${result.selected.length} safe for Tirion, ${result.deferred.length} deferred, ${result.skipped.length} left for humans` });
-      return { ...result, skippedByReason };
+      logEvent("triage", "issues.sorted", { path: result.path, selected: result.selected.map((i) => i.key), summary: `${result.selected.length} safe for Tirion, ${result.deferred.length} deferred, ${result.skipped.length} left for humans (${result.path})` });
+      return { selected: result.selected, deferred: result.deferred, skipped: result.skipped, skippedByReason, triagePath: result.path };
     }),
     crewTool("fixer", "Hand each safe issue to Tirion on its own branch.", { selected: { type: "array" } }, ({ selected }) => ({ results: fixIssues(selected) })),
     crewTool("gatekeeper", "Open PRs and merge only when the SonarQube quality gate passes.", {}, () => gatekeep()),
-    crewTool("reporter", "Write the morning report.", { mainGate: "string", skippedByReason: { type: "object" } }, (cycle) => report(cycle))
+    crewTool("reporter", "The Reporter model writes the morning report (template fallback).", { mainGate: "string", skippedByReason: { type: "object" }, triagePath: "string" }, (cycle) => report(cycle))
   ];
 }
 
@@ -71,7 +71,7 @@ export function crewWorkflow() {
       toolStep("triage", "triage", { arguments: { issues: "{{nodes.scout.content.issues}}" } }),
       toolStep("fixer", "fixer", { arguments: { selected: "{{nodes.triage.content.selected}}" } }),
       toolStep("gatekeeper", "gatekeeper", { retry: { maxAttempts: 2, backoffMs: 10_000 } }),
-      toolStep("reporter", "reporter", { arguments: { mainGate: "{{nodes.scout.content.mainGate}}", skippedByReason: "{{nodes.triage.content.skippedByReason}}" } }),
+      toolStep("reporter", "reporter", { arguments: { mainGate: "{{nodes.scout.content.mainGate}}", skippedByReason: "{{nodes.triage.content.skippedByReason}}", triagePath: "{{nodes.triage.content.triagePath}}" } }),
       outputStep("final", { inputFrom: "nodes.reporter.content" })
     ]
   }).workflow;

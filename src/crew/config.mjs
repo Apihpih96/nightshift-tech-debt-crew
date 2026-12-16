@@ -24,5 +24,11 @@ export const config = Object.freeze({
   tirionTimeoutMinutes: intFrom(env.TIRION_TIMEOUT_MINUTES, 12),
   gitBin: env.GIT_BIN ?? "/usr/bin/git",
   dryRun: env.CREW_DRY_RUN === "1",
-  stepDelayMs: intFrom(env.CREW_STEP_DELAY_MS, 0)
+  stepDelayMs: intFrom(env.CREW_STEP_DELAY_MS, 0),
+  // Model behind the Triage and Reporter agents (OpenRouter id). "off" forces the deterministic path.
+  crewModel: env.CREW_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b:free",
+  modelTimeoutMs: intFrom(env.CREW_MODEL_TIMEOUT_MS, 90_000),
+  modelAttempts: intFrom(env.CREW_MODEL_ATTEMPTS, 2),
+  modelMemoHours: intFrom(env.CREW_MODEL_MEMO_HOURS, 12),
+  modelCooldownMinutes: intFrom(env.CREW_MODEL_COOLDOWN_MINUTES, 30)
 });

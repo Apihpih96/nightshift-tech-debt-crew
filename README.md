@@ -12,26 +12,40 @@ Built for the [WeMakeDevs Night Shift hackathon](https://www.wemakedevs.org/hack
 | Agent | Job |
 | --- | --- |
 | **Scout** | Pulls open issues and the main-branch quality gate from the SonarQube Cloud Web API (`api/issues/search`, `api/qualitygates/project_status`). |
-| **Triage** | Keeps only safe, mechanical code smells (unused variables and imports, `var`, `Number.parseInt`, `replaceAll`, `node:` imports…) inside the target path. Bugs, vulnerabilities, hotspots, critical issues and anything off the safe list are left for a human, with the reason. |
-| **Fixer** | Runs Tirion headless (`tirion --prompt …`) once per issue on branch `fix/<issue-key>`, then checks that the edit touched only the flagged file, stayed under 20 lines and still parses before pushing it. |
+| **Triage** | An Omega agent backed by a model (default `nvidia/nemotron-3-ultra-550b-a55b:free` on OpenRouter). A rule gate first keeps only mechanical code smells on the allowlist (unused variables and imports, `var`, `Number.parseInt`, `replaceAll`, `node:` imports…) inside the target path. The model then reads each survivor with its code snippet and returns strict JSON per issue: `{key, verdict: safe\|needs_human\|skip, risk, reason, fix_hint}`. It can hold an issue back but never add one. |
+| **Fixer** | Runs Tirion headless (`tirion --prompt …`) once per issue, passing Triage's `fix_hint` as a quoted suggestion, on branch `fix/<issue-key>`, then checks that the edit touched only the flagged file, stayed under 20 lines and still parses before pushing it. |
 | **Gatekeeper** | Opens a pull request per fix branch and polls SonarQube Cloud. It merges only when the PR's quality gate is `OK` and every check is green; a failed gate closes the PR. PRs still being analysed wait for the next cycle. |
-| **Reporter** | Writes `reports/<date>.md`: what was merged, what needs you, what went wrong, restarts, and what was left alone. |
+| **Reporter** | An Omega agent that writes `reports/<date>.md` from the run log and journal: what merged, what needs you and why, what failed, restarts and resumes, gate status and model use. Below the model's text, code appends a ledger of the real counts, so the numbers can always be trusted. If the model is unavailable, a fixed template is written instead. |
 
 ```mermaid
 flowchart LR
   cron([GitHub Actions<br/>hourly cron]) --> W
   subgraph W[Omega workflow: one cycle, checkpointed after every agent]
-    S[Scout] --> T[Triage] --> F[Fixer] --> G[Gatekeeper] --> R[Reporter]
+    S[Scout] --> T[Triage agent] --> F[Fixer] --> G[Gatekeeper] --> R[Reporter agent]
   end
   SQ[(SonarQube Cloud)] -- open issues, gate --> S
-  F -- one issue per branch --> TI[[Tirion headless]]
+  T -- rule gate, then runJson + schema --> M{{Model via OpenRouter<br/>Omega provider + retry}}
+  M -. invalid / 429 / timeout .-> FB[deterministic fallback]
+  R -- facts JSON, runJson + schema --> M
+  F -- one issue per branch + fix_hint --> TI[[Tirion headless]]
   TI -- fix/&lt;issue-key&gt; --> GH[(GitHub)]
   G -- open PR / merge only on gate OK --> GH
   SQ -- PR quality gate --> G
-  W -- checkpoint + journal --> ST[(state branch)]
+  W -- checkpoint + journal + model memo --> ST[(state branch)]
   W -- timestamped JSON lines --> L[runs/&lt;date&gt;.log]
   R --> MR[reports/&lt;date&gt;.md]
 ```
+
+## Guardrails
+
+A crew that runs with nobody watching has to fail safe. These are enforced in code and covered by tests in [`test/model-agents.test.mjs`](test/model-agents.test.mjs) (with Omega's `functionModel` as a mock):
+
+- **Downgrade only.** Only issues that pass the deterministic rule gate (type, severity, allowlisted rule, target path, attempt count) are ever shown to the Triage model. A `safe` verdict for any other key is ignored and logged as `guardrail.blocked`; a `safe` verdict with `risk: high` is treated as `needs_human`.
+- **Strict output.** Both agents answer through Omega's `app.runJson` with a JSON Schema (one repair turn on a bad reply). Triage replies are also checked for exactly one verdict per issue key.
+- **Retry, then fall back.** Omega's `createRetryingModelProvider` retries rate limits (honouring `Retry-After`); the crew adds one more attempt with backoff for timeouts and invalid output. After that, Triage falls back to the rule gate and Reporter to the fixed template. A 429 also starts a 30-minute cooldown, so a free-tier model is not hammered every hour.
+- **Every call is logged.** Each model call writes a `model.call` line to `runs/<date>.log` with the agent, model, `path` (`model`, `memo` or `fallback`), latency and token usage, and failures write `model.error` with the reason.
+- **No double calls after a restart.** Workflow steps are checkpointed as before, and each model answer is memoised in the state directory by a hash of its exact input. A step re-run after a crash, or an unchanged backlog an hour later, reuses the answer (`path: "memo"`) instead of calling the model again.
+- **Model text is never trusted blindly.** The fix hint reaches Tirion as a quoted suggestion; the Fixer still rejects edits that touch other files, exceed 20 lines or stop parsing, and nothing merges unless the SonarQube quality gate passes.
 
 ## How it stays durable
 
@@ -52,7 +66,7 @@ Every agent appends timestamped JSON lines to `runs/<YYYY-MM-DD>.log` (UTC), for
 
 [`.github/workflows/night-crew.yml`](.github/workflows/night-crew.yml) runs one cycle every hour and on demand. It installs Node 22, Omega and Tirion, restores the `state` branch as a worktree, runs the crew, then saves state and copies the run log and report back to `main`.
 
-1. Add the repository secret `OPENROUTER_API_KEY` (Tirion's model, via OpenRouter).
+1. Add the repository secret `OPENROUTER_API_KEY` (used by Tirion and by the Triage and Reporter agents, via OpenRouter). Without it, both agents run their deterministic fallbacks.
 2. In **Settings → Actions → General**, allow GitHub Actions to create pull requests.
 3. Import the repo into SonarQube Cloud (automatic analysis covers `main` and PRs).
 4. Leave it alone. The hourly schedule gives the 6+ hour unattended run, and `runs/` keeps the timestamps.
@@ -66,7 +80,7 @@ npm run crew                     # the real thing (needs GITHUB_TOKEN, OPENROUTE
 npm test
 ```
 
-Settings live in [`.env.example`](.env.example).
+Behind an HTTP proxy, run with `NODE_USE_ENV_PROXY=1` so Omega's model calls use it. Set `CREW_MODEL` to another OpenRouter model id, or `off` to skip the model entirely. Settings live in [`.env.example`](.env.example).
 
 ## The pull-the-plug test
 

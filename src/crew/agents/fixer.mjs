@@ -11,9 +11,13 @@ const MAX_CHANGED_LINES = 20;
 export const branchFor = (issue) => `fix/${issue.key}`;
 
 export function tirionPrompt(issue) {
+  // The Triage agent's fix hint is model text, so it goes in as a quoted, one-line suggestion; the
+  // rules after it still win, and checkEdit() verifies the result whatever the hint said.
+  const hint = issue.fixHint ? [`Suggestion from the Triage agent: "${issue.fixHint.replaceAll('"', "'")}"`] : [];
   return [
     `Fix exactly one SonarQube issue (rule ${issue.rule}, ${issue.why}).`,
     `File: ${issue.file}, line ${issue.line}. SonarQube says: "${issue.message}".`,
+    ...hint,
     "Make the smallest edit that resolves this issue. Edit only that file and do not change behaviour.",
     "Do not touch any other file, do not add dependencies, and do not run git."
   ].join("\n");
