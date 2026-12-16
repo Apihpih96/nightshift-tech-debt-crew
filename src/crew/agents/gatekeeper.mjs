@@ -36,7 +36,13 @@ async function openMissingPullRequests() {
   for (const [key, entry] of Object.entries(loadJournal().issues)) {
     if (entry.status !== "pushed") continue;
     const branch = `fix/${key}`;
-    const pr = (await findPullRequestForBranch(branch)) ?? (await openPullRequest({ branch, title: `fix(sonar): ${entry.rule} in ${entry.file}`, body: prBody(key, entry) }));
+    let pr;
+    try {
+      pr = (await findPullRequestForBranch(branch)) ?? (await openPullRequest({ branch, title: `fix(sonar): ${entry.rule} in ${entry.file}`, body: prBody(key, entry) }));
+    } catch (error) {
+      logEvent("gatekeeper", "pr.blocked", { issue: key, summary: error.message });
+      continue;
+    }
     recordIssue(key, { status: "pr_open", pr: pr.number, prUrl: pr.html_url });
     logEvent("gatekeeper", "pr.opened", { issue: key, pr: pr.number, summary: `PR #${pr.number} for ${branch}` });
     opened.push({ key, pr: pr.number, url: pr.html_url });

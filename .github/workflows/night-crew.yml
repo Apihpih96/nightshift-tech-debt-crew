@@ -50,11 +50,11 @@ jobs:
           cache: npm
 
       - name: Install Omega
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Install Tirion
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/tirion-install.sh" https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh
+          curl --proto "=https" --tlsv1.2 -fsSL -o "$RUNNER_TEMP/tirion-install.sh" https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh
           sh "$RUNNER_TEMP/tirion-install.sh"
           mkdir -p "$HOME/.tirion/config"
           cp .github/tirion-user-settings.toml "$HOME/.tirion/config/user-settings.toml"

@@ -23,10 +23,8 @@ const startedAt = new Date().toISOString();
 const reached = () => readRunLog().some((e) => e.ts >= startedAt && e.agent === target && e.event === "step.start");
 
 const first = startCrew();
-let finishedEarly = false;
-first.exited.then(() => { finishedEarly = true; });
 while (!reached()) {
-  if (finishedEarly) throw new Error(`the crew finished before reaching ${target}`);
+  if (first.child.exitCode !== null) throw new Error(`the crew finished before reaching ${target}`);
   await sleep(200);
 }
 first.child.kill("SIGKILL");
