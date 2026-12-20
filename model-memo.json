@@ -17,6 +17,12 @@
       "value": {
         "markdown": "## Summary\nOvernight the crew merged nothing and the main gate is OK. Tirion failed to fix 2 javascript:S7773 issues (exit code 1), gave up after 2 attempts each, and left both for you.\n\n## Merged\nNothing was merged.\n\n## Needs you\n- **AaKAP8kmS4BhAzsQjpLw** — javascript:S7773 at src/sample/inventory.mjs:7. Tirion exited with 1 on both attempts and no PR was opened, so the issue is still unfixed and needs a manual fix.\n- **AaKAP8kpS4BhAzsQjpLx** — javascript:S7773 at src/sample/orders.mjs:15. Tirion exited with 1 on both attempts and no PR was opened, so it also needs a manual fix.\n\n## What went wrong\nBoth fix runs failed: Tirion exited with code 1, and after 2 attempts per issue the crew gave up and left both issues alone. No pull requests were created.\n\n## Restarts\nNo restarts.\n\n## Model use\n2 live model calls, 4 fallbacks, 0 reused responses; 816 input tokens and 480 output tokens. Triage ran on the rules path."
       }
+    },
+    "98a0bdd3f6a7e855f27fb99d": {
+      "savedAt": "2026-12-20T22:06:47.264Z",
+      "value": {
+        "markdown": "## Summary\nOvernight on 2026-12-20 the main quality gate is OK, but nothing was merged. Tirion exited with 1 on two javascript:S7773 issues, both were given up after 2 attempts, and no PRs were opened.\n\n## Merged\nNothing was merged overnight.\n\n## Needs you\nBoth open issues need a human because the automated fix failed and no PR was opened:\n- AaKAP8kmS4BhAzsQjpLw (javascript:S7773) in src/sample/inventory.mjs:7 — Tirion exited with 1 and gave up after 2 attempts, so it needs a manual fix.\n- AaKAP8kpS4BhAzsQjpLx (javascript:S7773) in src/sample/orders.mjs:15 — Tirion exited with 1 and gave up after 2 attempts, so it needs a manual fix.\n\n## What went wrong\n- Fixing AaKAP8kmS4BhAzsQjpLw (javascript:S7773) at src/sample/inventory.mjs:7 failed: Tirion exited with 1.\n- Fixing AaKAP8kpS4BhAzsQjpLx (javascript:S7773) at src/sample/orders.mjs:15 failed: Tirion exited with 1.\n- Both were left alone after 2 attempts, and no PR was created for either.\n\n## Restarts\nNo restarts occurred.\n\n## Model use\nTriage used the rules path. Live calls: 3, fallbacks: 4, reused: 0. Input tokens: 1224, output tokens: 765."
+      }
     }
   }
 }
