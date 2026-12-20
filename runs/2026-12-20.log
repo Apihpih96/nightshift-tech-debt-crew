@@ -8,3 +8,4 @@
 {"ts":"2026-12-20T19:35:55.505Z","agent":"triage","event":"model.call","model":"nvidia/nemotron-3-ultra-550b-a55b:free","path":"fallback","reason":"error","summary":"triage used its deterministic fallback (error)"}
 {"ts":"2026-12-20T19:35:55.505Z","agent":"triage","event":"issues.sorted","path":"fallback","selected":["AaKAP8kmS4BhAzsQjpLw","AaKAP8kpS4BhAzsQjpLx"],"summary":"2 safe for Tirion, 0 deferred, 0 left for humans (fallback)"}
 {"ts":"2026-12-20T19:35:55.506Z","agent":"triage","event":"step.done","summary":"triage finished"}
+{"ts":"2026-12-20T19:35:57.043Z","agent":"fixer","event":"step.start","summary":"fixer started"}
