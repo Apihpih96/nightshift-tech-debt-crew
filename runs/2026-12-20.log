@@ -129,3 +129,6 @@
 {"ts":"2026-12-20T22:36:21.620Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
 {"ts":"2026-12-20T22:36:25.879Z","agent":"crew","event":"cycle.end","cycle":"20261220T223548","status":"succeeded","summary":"cycle 20261220T223548 succeeded"}
 {"ts":"2026-12-20T23:05:48.608Z","agent":"crew","event":"cycle.start","cycle":"20261220T230548","summary":"cycle 20261220T230548 started"}
+{"ts":"2026-12-20T23:05:50.143Z","agent":"scout","event":"step.start","summary":"scout started"}
+{"ts":"2026-12-20T23:05:50.288Z","agent":"scout","event":"issues.found","count":2,"mainGate":"OK","summary":"2 open issues, main quality gate OK"}
+{"ts":"2026-12-20T23:05:50.288Z","agent":"scout","event":"step.done","summary":"scout finished"}
