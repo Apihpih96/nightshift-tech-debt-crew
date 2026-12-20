@@ -1,0 +1,54 @@
+{
+  "cycleId": "20261220T193548",
+  "workflowRunId": "workflow_run_6675b7f3-b67c-48d2-992a-38756a3103d1",
+  "savedAt": "2026-12-20T19:35:48.698Z",
+  "checkpoint": {
+    "id": "workflow_checkpoint_ece34c27-3fc8-4dd9-8069-f083eaf030bd",
+    "phase": "after_superstep",
+    "superstep": 0,
+    "createdAt": "2026-12-20T19:35:48.698Z",
+    "completedNodeIds": [
+      "input"
+    ],
+    "scheduledNodeIds": [
+      "input"
+    ],
+    "matchedEdgeIds": [
+      "input-scout"
+    ],
+    "nextNodeIds": [
+      "scout"
+    ],
+    "state": {
+      "input": {
+        "cycleId": "20261220T193548",
+        "startedAt": "2026-12-20T19:35:48.684Z"
+      },
+      "nodes": {
+        "input": {
+          "cycleId": "20261220T193548",
+          "startedAt": "2026-12-20T19:35:48.684Z"
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-20T19:35:48.692Z",
+          "endedAt": "2026-12-20T19:35:48.696Z",
+          "input": {
+            "cycleId": "20261220T193548",
+            "startedAt": "2026-12-20T19:35:48.684Z"
+          },
+          "output": {
+            "cycleId": "20261220T193548",
+            "startedAt": "2026-12-20T19:35:48.684Z"
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "c1117c11998835602c1bad3b1c92b3b15eb2956e49fecff32992b4663f113c6c"
+  }
+}
