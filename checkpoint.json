@@ -1,32 +1,35 @@
 {
   "cycleId": "20261220T203548",
   "workflowRunId": "workflow_run_6df185f6-717e-457d-a5aa-5b2e3409efaf",
-  "savedAt": "2026-12-20T20:35:53.250Z",
+  "savedAt": "2026-12-20T20:35:54.907Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_94512ef6-97cb-4185-bd14-b7b9345fcc1f",
+    "id": "workflow_checkpoint_c4fdf48e-aa1d-4df9-bded-ac967fc0c13d",
     "phase": "after_superstep",
-    "superstep": 3,
-    "createdAt": "2026-12-20T20:35:53.250Z",
+    "superstep": 4,
+    "createdAt": "2026-12-20T20:35:54.906Z",
     "completedNodeIds": [
       "input",
       "scout",
       "triage",
-      "fixer"
+      "fixer",
+      "gatekeeper"
     ],
     "scheduledNodeIds": [
       "input",
       "scout",
       "triage",
-      "fixer"
+      "fixer",
+      "gatekeeper"
     ],
     "matchedEdgeIds": [
       "input-scout",
       "scout-triage",
       "triage-fixer",
-      "fixer-gatekeeper"
+      "fixer-gatekeeper",
+      "gatekeeper-reporter"
     ],
     "nextNodeIds": [
-      "gatekeeper"
+      "reporter"
     ],
     "state": {
       "input": {
@@ -120,6 +123,19 @@
           },
           "metadata": {
             "durationMs": 0
+          }
+        },
+        "gatekeeper": {
+          "id": "tool_call_43e4254e-1fc7-4448-b5d6-9cb4b701b841",
+          "name": "gatekeeper",
+          "ok": true,
+          "content": {
+            "opened": [],
+            "settled": [],
+            "waiting": []
+          },
+          "metadata": {
+            "durationMs": 233
           }
         }
       },
@@ -409,6 +425,52 @@
               "durationMs": 0
             }
           }
+        },
+        {
+          "nodeId": "gatekeeper",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-20T20:35:54.672Z",
+          "endedAt": "2026-12-20T20:35:54.906Z",
+          "input": {
+            "id": "tool_call_6546f3c8-f4f5-4bda-a423-cefe581ffe76",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": []
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "output": {
+            "id": "tool_call_43e4254e-1fc7-4448-b5d6-9cb4b701b841",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "opened": [],
+              "settled": [],
+              "waiting": []
+            },
+            "metadata": {
+              "durationMs": 233
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_43e4254e-1fc7-4448-b5d6-9cb4b701b841",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "opened": [],
+              "settled": [],
+              "waiting": []
+            },
+            "metadata": {
+              "durationMs": 233
+            }
+          },
+          "attempts": 1
         }
       ]
     },
