@@ -85,7 +85,8 @@ function fixOne(issue) {
   if (problem !== null) {
     resetTo(config.baseBranch);
     recordIssue(issue.key, { status: "failed", reason: problem });
-    logEvent("fixer", "tirion.rejected", { issue: issue.key, summary: problem });
+    const detail = tirion.ok ? undefined : `${tirion.stderr || tirion.stdout || ""}`.trim().slice(-800);
+    logEvent("fixer", "tirion.rejected", { issue: issue.key, detail, summary: problem });
     return { key: issue.key, status: "failed", reason: problem, branch };
   }
   gitOrThrow(["add", issue.file]);

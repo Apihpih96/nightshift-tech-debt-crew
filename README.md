@@ -12,7 +12,7 @@ Built for the [WeMakeDevs Night Shift hackathon](https://www.wemakedevs.org/hack
 | Agent | Job |
 | --- | --- |
 | **Scout** | Pulls open issues and the main-branch quality gate from the SonarQube Cloud Web API (`api/issues/search`, `api/qualitygates/project_status`). |
-| **Triage** | An Omega agent backed by a model (default `nvidia/nemotron-3-ultra-550b-a55b:free` on OpenRouter). A rule gate first keeps only mechanical code smells on the allowlist (unused variables and imports, `var`, `Number.parseInt`, `replaceAll`, `node:` imports…) inside the target path. The model then reads each survivor with its code snippet and returns strict JSON per issue: `{key, verdict: safe\|needs_human\|skip, risk, reason, fix_hint}`. It can hold an issue back but never add one. |
+| **Triage** | An Omega agent backed by a model (default `z-ai/glm-5.3:free` on OpenRouter). A rule gate first keeps only mechanical code smells on the allowlist (unused variables and imports, `var`, `Number.parseInt`, `replaceAll`, `node:` imports…) inside the target path. The model then reads each survivor with its code snippet and returns strict JSON per issue: `{key, verdict: safe\|needs_human\|skip, risk, reason, fix_hint}`. It can hold an issue back but never add one. |
 | **Fixer** | Runs Tirion headless (`tirion --prompt …`) once per issue, passing Triage's `fix_hint` as a quoted suggestion, on branch `fix/<issue-key>`, then checks that the edit touched only the flagged file, stayed under 20 lines and still parses before pushing it. |
 | **Gatekeeper** | Opens a pull request per fix branch and polls SonarQube Cloud. It merges only when the PR's quality gate is `OK` and every check is green; a failed gate closes the PR. PRs still being analysed wait for the next cycle. |
 | **Reporter** | An Omega agent that writes `reports/<date>.md` from the run log and journal: what merged, what needs you and why, what failed, restarts and resumes, gate status and model use. Below the model's text, code appends a ledger of the real counts, so the numbers can always be trusted. If the model is unavailable, a fixed template is written instead. |
@@ -70,6 +70,10 @@ Every agent appends timestamped JSON lines to `runs/<YYYY-MM-DD>.log` (UTC), for
 2. In **Settings → Actions → General**, allow GitHub Actions to create pull requests.
 3. Import the repo into SonarQube Cloud (automatic analysis covers `main` and PRs).
 4. Leave it alone. The hourly schedule gives the 6+ hour unattended run, and `runs/` keeps the timestamps.
+
+### Where the 6-hour run actually executed (Kaggle)
+
+GitHub Actions is locked on this account by an unpaid billing balance, so the workflow above never got a runner. The 6-hour unattended run therefore runs in a private Kaggle CPU notebook ([`kaggle/shift.py`](kaggle/shift.py)) that does the same steps as the workflow: installs Node 22, Omega and Tirion, restores the `state` branch, runs one crew cycle every 30 minutes for 6 h 15 min, and after each cycle pushes the state and copies the run log to `runs/` on `main` (`runs/<day>.log` plus the notebook's own `runs/<day>-kaggle-shift-<id>.log`). The tokens come from Kaggle Secrets and are redacted from every log line. Nobody touches the process once it starts. Each cycle checks out the latest `main`, so when the first cycles showed the default free model (`nvidia/nemotron-3-ultra-550b-a55b:free`) failing upstream ("DEGRADED function cannot be invoked"), the default was switched to `z-ai/glm-5.3:free` on `main` and the next cycle picked it up; the log shows both.
 
 ### Locally
 
