@@ -116,3 +116,6 @@
 {"ts":"2026-12-20T22:35:50.142Z","agent":"scout","event":"step.start","summary":"scout started"}
 {"ts":"2026-12-20T22:35:50.344Z","agent":"scout","event":"issues.found","count":2,"mainGate":"OK","summary":"2 open issues, main quality gate OK"}
 {"ts":"2026-12-20T22:35:50.344Z","agent":"scout","event":"step.done","summary":"scout finished"}
+{"ts":"2026-12-20T22:35:51.765Z","agent":"triage","event":"step.start","summary":"triage started"}
+{"ts":"2026-12-20T22:35:51.767Z","agent":"triage","event":"issues.sorted","path":"rules","selected":[],"summary":"0 safe for Tirion, 0 deferred, 2 left for humans (rules)"}
+{"ts":"2026-12-20T22:35:51.767Z","agent":"triage","event":"step.done","summary":"triage finished"}
