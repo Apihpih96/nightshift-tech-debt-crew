@@ -21,3 +21,4 @@
 {"ts":"2026-12-20T20:35:54.907Z","cycleId":"20261220T203548","phase":"after_superstep","superstep":4,"completed":["input","scout","triage","fixer","gatekeeper"],"next":["reporter"]}
 {"ts":"2026-12-20T20:37:25.144Z","cycleId":"20261220T203548","phase":"after_superstep","superstep":5,"completed":["input","scout","triage","fixer","gatekeeper","reporter"],"next":["final"]}
 {"ts":"2026-12-20T20:37:26.589Z","cycleId":"20261220T203548","phase":"after_superstep","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
+{"ts":"2026-12-20T20:37:28.015Z","cycleId":"20261220T203548","phase":"finished","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
