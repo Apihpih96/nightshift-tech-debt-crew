@@ -112,3 +112,4 @@
 {"ts":"2026-12-20T22:06:47.265Z","agent":"reporter","event":"report.written","file":"reports/2026-12-20.md","path":"model","summary":"morning report reports/2026-12-20.md (model)"}
 {"ts":"2026-12-20T22:06:47.265Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
 {"ts":"2026-12-20T22:06:51.600Z","agent":"crew","event":"cycle.end","cycle":"20261220T220548","status":"succeeded","summary":"cycle 20261220T220548 succeeded"}
+{"ts":"2026-12-20T22:35:48.603Z","agent":"crew","event":"cycle.start","cycle":"20261220T223548","summary":"cycle 20261220T223548 started"}
