@@ -1,35 +1,38 @@
 {
   "cycleId": "20261220T230548",
   "workflowRunId": "workflow_run_19e45094-eebd-42b6-85e4-afa51838c168",
-  "savedAt": "2026-12-20T23:05:55.029Z",
+  "savedAt": "2026-12-20T23:06:05.209Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_fc3144ee-7956-497a-ae1d-62d0ac8f4ebc",
+    "id": "workflow_checkpoint_7cf4af5e-e1df-4667-9db4-d261711448d2",
     "phase": "after_superstep",
-    "superstep": 4,
-    "createdAt": "2026-12-20T23:05:55.029Z",
+    "superstep": 5,
+    "createdAt": "2026-12-20T23:06:05.209Z",
     "completedNodeIds": [
       "input",
       "scout",
       "triage",
       "fixer",
-      "gatekeeper"
+      "gatekeeper",
+      "reporter"
     ],
     "scheduledNodeIds": [
       "input",
       "scout",
       "triage",
       "fixer",
-      "gatekeeper"
+      "gatekeeper",
+      "reporter"
     ],
     "matchedEdgeIds": [
       "input-scout",
       "scout-triage",
       "triage-fixer",
       "fixer-gatekeeper",
-      "gatekeeper-reporter"
+      "gatekeeper-reporter",
+      "reporter-final"
     ],
     "nextNodeIds": [
-      "reporter"
+      "final"
     ],
     "state": {
       "input": {
@@ -136,6 +139,18 @@
           },
           "metadata": {
             "durationMs": 503
+          }
+        },
+        "reporter": {
+          "id": "tool_call_d3fbbae8-4ec8-421b-9404-595102ff50bc",
+          "name": "reporter",
+          "ok": true,
+          "content": {
+            "file": "reports/2026-12-20.md",
+            "path": "fallback"
+          },
+          "metadata": {
+            "durationMs": 8661
           }
         }
       },
@@ -471,6 +486,51 @@
             }
           },
           "attempts": 1
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-20T23:05:56.546Z",
+          "endedAt": "2026-12-20T23:06:05.208Z",
+          "input": {
+            "id": "tool_call_ba8211d9-4f89-4e3e-be00-c2c2ce6efa81",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "opened": [],
+              "settled": [],
+              "waiting": []
+            },
+            "metadata": {
+              "durationMs": 503
+            }
+          },
+          "output": {
+            "id": "tool_call_d3fbbae8-4ec8-421b-9404-595102ff50bc",
+            "name": "reporter",
+            "ok": true,
+            "content": {
+              "file": "reports/2026-12-20.md",
+              "path": "fallback"
+            },
+            "metadata": {
+              "durationMs": 8661
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d3fbbae8-4ec8-421b-9404-595102ff50bc",
+            "name": "reporter",
+            "ok": true,
+            "content": {
+              "file": "reports/2026-12-20.md",
+              "path": "fallback"
+            },
+            "metadata": {
+              "durationMs": 8661
+            }
+          }
         }
       ]
     },

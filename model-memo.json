@@ -30,5 +30,6 @@
         "markdown": "## Summary\nThe main quality gate is OK, but nothing was merged tonight. Two javascript:S7773 issues failed to auto-fix because Tirion exited with 1, and both were left alone after 2 attempts; triage ran by rules.\n\n## Merged\nNothing was merged tonight.\n\n## Needs you\nNothing is flagged as needing you.\n\n## What went wrong\n- AaKAP8kmS4BhAzsQjpLw (javascript:S7773) in src/sample/inventory.mjs:7 — the fix failed because Tirion exited with 1; no PR was opened and it gave up after 2 attempts.\n- AaKAP8kpS4BhAzsQjpLx (javascript:S7773) in src/sample/orders.mjs:15 — the fix failed because Tirion exited with 1; no PR was opened and it gave up after 2 attempts.\n\n## Restarts\nNo restarts occurred tonight.\n\n## Model use\n4 live model calls and 4 fallbacks; 0 responses reused. Tokens: 1633 in, 1141 out."
       }
     }
-  }
+  },
+  "cooldownUntil": "2026-12-20T23:36:05.205Z"
 }
