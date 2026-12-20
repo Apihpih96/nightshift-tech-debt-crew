@@ -1,0 +1,10 @@
+{
+  "entries": {
+    "d84942ddf4401849bef5469a": {
+      "savedAt": "2026-12-20T20:37:25.141Z",
+      "value": {
+        "markdown": "## Summary\nThe main quality gate is OK and nothing was merged overnight. Two issues failed to auto-fix because Tirion exited with 1, and both were given up after 2 attempts.\n\n## Merged\nNothing was merged last night.\n\n## Needs you\nNothing was flagged as needing human attention.\n\n## What went wrong\n- `AaKAP8kmS4BhAzsQjpLw` (javascript:S7773), `src/sample/inventory.mjs` line 7: Tirion exited with 1; no PR was opened.\n- `AaKAP8kpS4BhAzsQjpLx` (javascript:S7773), `src/sample/orders.mjs` line 15: Tirion exited with 1; no PR was opened.\n\nBoth were given up after 2 attempts and left alone.\n\n## Restarts\nNo restarts occurred.\n\n## Model use\n0 live model calls and 0 reused; 4 fallbacks were used, with 0 input tokens and 0 output tokens."
+      }
+    }
+  }
+}
