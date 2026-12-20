@@ -11,6 +11,12 @@
       "value": {
         "markdown": "## Summary\nThe main quality gate is OK, but nothing was merged tonight. Two SonarQube issues failed to fix and were left alone after 2 attempts each.\n\n## Merged\nNothing was merged tonight.\n\n## Needs you\nNo items need a human right now.\n\n## What went wrong\n- AaKAP8kmS4BhAzsQjpLw (javascript:S7773) in src/sample/inventory.mjs, line 7: Tirion exited with 1. No PR was opened; the crew gave up after 2 attempts.\n- AaKAP8kpS4BhAzsQjpLx (javascript:S7773) in src/sample/orders.mjs, line 15: Tirion exited with 1. No PR was opened; the crew gave up after 2 attempts.\n\n## Restarts\nNo restarts occurred.\n\n## Model use\nTriage ran via the rules path. The model made 1 live call and 4 fallbacks, reused 0 responses, and used 407 input tokens and 236 output tokens."
       }
+    },
+    "373a4fd809202161ba9aeb54": {
+      "savedAt": "2026-12-20T21:37:08.385Z",
+      "value": {
+        "markdown": "## Summary\nOvernight the crew merged nothing and the main gate is OK. Tirion failed to fix 2 javascript:S7773 issues (exit code 1), gave up after 2 attempts each, and left both for you.\n\n## Merged\nNothing was merged.\n\n## Needs you\n- **AaKAP8kmS4BhAzsQjpLw** — javascript:S7773 at src/sample/inventory.mjs:7. Tirion exited with 1 on both attempts and no PR was opened, so the issue is still unfixed and needs a manual fix.\n- **AaKAP8kpS4BhAzsQjpLx** — javascript:S7773 at src/sample/orders.mjs:15. Tirion exited with 1 on both attempts and no PR was opened, so it also needs a manual fix.\n\n## What went wrong\nBoth fix runs failed: Tirion exited with code 1, and after 2 attempts per issue the crew gave up and left both issues alone. No pull requests were created.\n\n## Restarts\nNo restarts.\n\n## Model use\n2 live model calls, 4 fallbacks, 0 reused responses; 816 input tokens and 480 output tokens. Triage ran on the rules path."
+      }
     }
   }
 }
