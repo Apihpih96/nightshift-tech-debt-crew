@@ -1,1 +1,4 @@
 {"ts":"2026-12-20T19:35:48.675Z","agent":"crew","event":"cycle.start","cycle":"20261220T193548","summary":"cycle 20261220T193548 started"}
+{"ts":"2026-12-20T19:35:50.104Z","agent":"scout","event":"step.start","summary":"scout started"}
+{"ts":"2026-12-20T19:35:50.262Z","agent":"scout","event":"issues.found","count":2,"mainGate":"OK","summary":"2 open issues, main quality gate OK"}
+{"ts":"2026-12-20T19:35:50.263Z","agent":"scout","event":"step.done","summary":"scout finished"}
