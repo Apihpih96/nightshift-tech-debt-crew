@@ -144,3 +144,4 @@
 {"ts":"2026-12-20T23:06:05.206Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"fallback","reason":"rate_limited","summary":"reporter used its deterministic fallback (rate_limited)"}
 {"ts":"2026-12-20T23:06:05.207Z","agent":"reporter","event":"report.written","file":"reports/2026-12-20.md","path":"fallback","summary":"morning report reports/2026-12-20.md (fallback)"}
 {"ts":"2026-12-20T23:06:05.207Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
+{"ts":"2026-12-20T23:06:09.529Z","agent":"crew","event":"cycle.end","cycle":"20261220T230548","status":"succeeded","summary":"cycle 20261220T230548 succeeded"}
