@@ -156,3 +156,7 @@
 {"ts":"2026-12-20T23:35:53.081Z","agent":"fixer","event":"step.done","summary":"fixer finished"}
 {"ts":"2026-12-20T23:35:54.448Z","agent":"gatekeeper","event":"step.start","summary":"gatekeeper started"}
 {"ts":"2026-12-20T23:35:54.706Z","agent":"gatekeeper","event":"step.done","summary":"gatekeeper finished"}
+{"ts":"2026-12-20T23:35:56.149Z","agent":"reporter","event":"step.start","summary":"reporter started"}
+{"ts":"2026-12-20T23:35:56.153Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"fallback","reason":"cooldown","summary":"reporter used its deterministic fallback (cooldown)"}
+{"ts":"2026-12-20T23:35:56.154Z","agent":"reporter","event":"report.written","file":"reports/2026-12-20.md","path":"fallback","summary":"morning report reports/2026-12-20.md (fallback)"}
+{"ts":"2026-12-20T23:35:56.154Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
