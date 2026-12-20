@@ -1,0 +1,20 @@
+[2026-12-20T19:32:55+00:00] shift Night Shift crew run on Kaggle (CPU session) starting. Shift id 20261220T193254Z; planned length 375 min; a crew cycle every 30 min.
+[2026-12-20T19:32:55+00:00] shift Runs here because GitHub Actions is billing-locked on this account. No human input after start.
+[2026-12-20T19:32:58+00:00] shift node v22.24.0
+[2026-12-20T19:32:59+00:00] shift cloned main at 1e409cd
+[2026-12-20T19:34:03+00:00] shift tirion tirion 0.5.0.983+a793bae22837
+[2026-12-20T19:34:04+00:00]       fatal: couldn't find remote ref state
+[2026-12-20T19:34:04+00:00] shift no state branch yet; starting with empty crew state
+[2026-12-20T19:34:04+00:00]       On branch state
+[2026-12-20T19:34:04+00:00]       
+[2026-12-20T19:34:04+00:00]       Initial commit
+[2026-12-20T19:34:04+00:00]       
+[2026-12-20T19:34:04+00:00]       nothing to commit (create/copy files and use "git add" to track)
+[2026-12-20T19:34:04+00:00]       error: src refspec HEAD does not match any
+[2026-12-20T19:34:04+00:00]       error: failed to push some refs to 'https://github.com/Apihpih96/nightshift-tech-debt-crew.git'
+[2026-12-20T19:34:14+00:00]       error: src refspec HEAD does not match any
+[2026-12-20T19:34:14+00:00]       error: failed to push some refs to 'https://github.com/Apihpih96/nightshift-tech-debt-crew.git'
+[2026-12-20T19:34:34+00:00]       error: src refspec HEAD does not match any
+[2026-12-20T19:34:34+00:00]       error: failed to push some refs to 'https://github.com/Apihpih96/nightshift-tech-debt-crew.git'
+[2026-12-20T19:35:04+00:00]       error: src refspec HEAD does not match any
+[2026-12-20T19:35:04+00:00]       error: failed to push some refs to 'https://github.com/Apihpih96/nightshift-tech-debt-crew.git'
