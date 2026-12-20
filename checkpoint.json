@@ -1,29 +1,32 @@
 {
   "cycleId": "20261220T233548",
   "workflowRunId": "workflow_run_47709537-3c5e-497a-b56c-7c92a630cd85",
-  "savedAt": "2026-12-20T23:35:51.676Z",
+  "savedAt": "2026-12-20T23:35:53.082Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_f728f6c4-1568-411b-bb6a-362ffbff9081",
+    "id": "workflow_checkpoint_87d0d48d-0562-4537-a6a1-b559a6d1b73b",
     "phase": "after_superstep",
-    "superstep": 2,
-    "createdAt": "2026-12-20T23:35:51.675Z",
+    "superstep": 3,
+    "createdAt": "2026-12-20T23:35:53.082Z",
     "completedNodeIds": [
       "input",
       "scout",
-      "triage"
+      "triage",
+      "fixer"
     ],
     "scheduledNodeIds": [
       "input",
       "scout",
-      "triage"
+      "triage",
+      "fixer"
     ],
     "matchedEdgeIds": [
       "input-scout",
       "scout-triage",
-      "triage-fixer"
+      "triage-fixer",
+      "fixer-gatekeeper"
     ],
     "nextNodeIds": [
-      "fixer"
+      "gatekeeper"
     ],
     "state": {
       "input": {
@@ -106,6 +109,17 @@
           },
           "metadata": {
             "durationMs": 3
+          }
+        },
+        "fixer": {
+          "id": "tool_call_47d22f5c-3948-465e-923c-d56924a09f1e",
+          "name": "fixer",
+          "ok": true,
+          "content": {
+            "results": []
+          },
+          "metadata": {
+            "durationMs": 1
           }
         }
       },
@@ -333,6 +347,66 @@
             },
             "metadata": {
               "durationMs": 3
+            }
+          }
+        },
+        {
+          "nodeId": "fixer",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-20T23:35:53.079Z",
+          "endedAt": "2026-12-20T23:35:53.082Z",
+          "input": {
+            "id": "tool_call_e4a5e898-04e3-4ac4-aaf3-d75d67fd86f3",
+            "name": "triage",
+            "ok": true,
+            "content": {
+              "selected": [],
+              "deferred": [],
+              "skipped": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "rule": "javascript:S7773",
+                  "file": "src/sample/inventory.mjs",
+                  "reason": "gave up after 2 attempts"
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "rule": "javascript:S7773",
+                  "file": "src/sample/orders.mjs",
+                  "reason": "gave up after 2 attempts"
+                }
+              ],
+              "skippedByReason": {
+                "gave up after 2 attempts": 2
+              },
+              "triagePath": "rules"
+            },
+            "metadata": {
+              "durationMs": 3
+            }
+          },
+          "output": {
+            "id": "tool_call_47d22f5c-3948-465e-923c-d56924a09f1e",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": []
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_47d22f5c-3948-465e-923c-d56924a09f1e",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": []
+            },
+            "metadata": {
+              "durationMs": 1
             }
           }
         }
