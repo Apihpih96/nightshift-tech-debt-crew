@@ -105,3 +105,5 @@
 {"ts":"2026-12-20T22:05:51.613Z","agent":"triage","event":"step.done","summary":"triage finished"}
 {"ts":"2026-12-20T22:05:53.011Z","agent":"fixer","event":"step.start","summary":"fixer started"}
 {"ts":"2026-12-20T22:05:53.012Z","agent":"fixer","event":"step.done","summary":"fixer finished"}
+{"ts":"2026-12-20T22:05:54.374Z","agent":"gatekeeper","event":"step.start","summary":"gatekeeper started"}
+{"ts":"2026-12-20T22:05:54.622Z","agent":"gatekeeper","event":"step.done","summary":"gatekeeper finished"}
