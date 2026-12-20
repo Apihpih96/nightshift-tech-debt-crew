@@ -1,13 +1,13 @@
 {
   "issues": {
     "AaKAP8kmS4BhAzsQjpLw": {
-      "status": "fixing",
+      "status": "failed",
       "attempts": 2,
       "branch": "fix/AaKAP8kmS4BhAzsQjpLw",
       "rule": "javascript:S7773",
       "file": "src/sample/inventory.mjs",
       "line": 7,
-      "updatedAt": "2026-12-20T20:05:57.592Z",
+      "updatedAt": "2026-12-20T20:06:03.372Z",
       "reason": "Tirion exited with 1"
     },
     "AaKAP8kpS4BhAzsQjpLx": {
