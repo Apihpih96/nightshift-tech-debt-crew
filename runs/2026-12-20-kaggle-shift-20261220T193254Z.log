@@ -46,3 +46,32 @@
 [2026-12-20T19:36:17.008Z] reporter step.done: reporter finished
 [2026-12-20T19:36:21.324Z] crew cycle.end: cycle 20261220T193548 succeeded
 [2026-12-20T19:36:21+00:00] shift cycle 1: exit code 0
+[2026-12-20T19:36:24+00:00] shift published run log to main (cycle 1)
+[2026-12-20T19:36:24+00:00] shift idle 1761s until the next cycle; shift ends in 374 min
+[2026-12-20T20:05:46+00:00] shift cycle 2: npm run crew
+[2026-12-20T20:05:49.069Z] crew cycle.start: cycle 20261220T200549 started
+[2026-12-20T20:05:50.575Z] scout step.start: scout started
+[2026-12-20T20:05:50.733Z] scout issues.found: 2 open issues, main quality gate OK
+[2026-12-20T20:05:50.734Z] scout step.done: scout finished
+[2026-12-20T20:05:52.096Z] triage step.start: triage started
+[2026-12-20T20:05:52.503Z] triage model.error: triage model attempt 1 failed: error
+[2026-12-20T20:05:55.726Z] triage model.error: triage model attempt 2 failed: error
+[2026-12-20T20:05:55.726Z] triage model.call: triage used its deterministic fallback (error)
+[2026-12-20T20:05:55.727Z] triage issues.sorted: 2 safe for Tirion, 0 deferred, 0 left for humans (fallback)
+[2026-12-20T20:05:55.727Z] triage step.done: triage finished
+[2026-12-20T20:05:57.178Z] fixer step.start: fixer started
+[2026-12-20T20:05:59.120Z] fixer tirion.start: Tirion fixing javascript:S7773 at src/sample/inventory.mjs:7
+[2026-12-20T20:06:04.813Z] fixer tirion.rejected: Tirion exited with 1
+[2026-12-20T20:06:06.552Z] fixer tirion.start: Tirion fixing javascript:S7773 at src/sample/orders.mjs:15
+[2026-12-20T20:06:11.692Z] fixer tirion.rejected: Tirion exited with 1
+[2026-12-20T20:06:11.692Z] fixer step.done: fixer finished
+[2026-12-20T20:06:13.075Z] gatekeeper step.start: gatekeeper started
+[2026-12-20T20:06:13.349Z] gatekeeper step.done: gatekeeper finished
+[2026-12-20T20:06:14.736Z] reporter step.start: reporter started
+[2026-12-20T20:06:14.929Z] reporter model.error: reporter model attempt 1 failed: error
+[2026-12-20T20:06:18.385Z] reporter model.error: reporter model attempt 2 failed: error
+[2026-12-20T20:06:18.385Z] reporter model.call: reporter used its deterministic fallback (error)
+[2026-12-20T20:06:18.386Z] reporter report.written: morning report reports/2026-12-20.md (fallback)
+[2026-12-20T20:06:18.387Z] reporter step.done: reporter finished
+[2026-12-20T20:06:22.788Z] crew cycle.end: cycle 20261220T200549 succeeded
+[2026-12-20T20:06:22+00:00] shift cycle 2: exit code 0
