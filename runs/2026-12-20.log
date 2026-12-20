@@ -48,3 +48,19 @@
 {"ts":"2026-12-20T20:06:18.386Z","agent":"reporter","event":"report.written","file":"reports/2026-12-20.md","path":"fallback","summary":"morning report reports/2026-12-20.md (fallback)"}
 {"ts":"2026-12-20T20:06:18.387Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
 {"ts":"2026-12-20T20:06:22.788Z","agent":"crew","event":"cycle.end","cycle":"20261220T200549","status":"succeeded","summary":"cycle 20261220T200549 succeeded"}
+{"ts":"2026-12-20T20:35:48.718Z","agent":"crew","event":"cycle.start","cycle":"20261220T203548","summary":"cycle 20261220T203548 started"}
+{"ts":"2026-12-20T20:35:50.276Z","agent":"scout","event":"step.start","summary":"scout started"}
+{"ts":"2026-12-20T20:35:50.423Z","agent":"scout","event":"issues.found","count":2,"mainGate":"OK","summary":"2 open issues, main quality gate OK"}
+{"ts":"2026-12-20T20:35:50.424Z","agent":"scout","event":"step.done","summary":"scout finished"}
+{"ts":"2026-12-20T20:35:51.854Z","agent":"triage","event":"step.start","summary":"triage started"}
+{"ts":"2026-12-20T20:35:51.856Z","agent":"triage","event":"issues.sorted","path":"rules","selected":[],"summary":"0 safe for Tirion, 0 deferred, 2 left for humans (rules)"}
+{"ts":"2026-12-20T20:35:51.856Z","agent":"triage","event":"step.done","summary":"triage finished"}
+{"ts":"2026-12-20T20:35:53.249Z","agent":"fixer","event":"step.start","summary":"fixer started"}
+{"ts":"2026-12-20T20:35:53.249Z","agent":"fixer","event":"step.done","summary":"fixer finished"}
+{"ts":"2026-12-20T20:35:54.673Z","agent":"gatekeeper","event":"step.start","summary":"gatekeeper started"}
+{"ts":"2026-12-20T20:35:54.906Z","agent":"gatekeeper","event":"step.done","summary":"gatekeeper finished"}
+{"ts":"2026-12-20T20:35:56.418Z","agent":"reporter","event":"step.start","summary":"reporter started"}
+{"ts":"2026-12-20T20:37:25.140Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"model","attempt":1,"latencyMs":88709,"tokens":{"inputTokens":407,"outputTokens":236,"reasoningTokens":5992,"totalTokens":6635},"summary":"reporter answered by z-ai/glm-5.3:free in 88709 ms"}
+{"ts":"2026-12-20T20:37:25.142Z","agent":"reporter","event":"report.written","file":"reports/2026-12-20.md","path":"model","summary":"morning report reports/2026-12-20.md (model)"}
+{"ts":"2026-12-20T20:37:25.142Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
+{"ts":"2026-12-20T20:37:29.432Z","agent":"crew","event":"cycle.end","cycle":"20261220T203548","status":"succeeded","summary":"cycle 20261220T203548 succeeded"}
