@@ -111,3 +111,4 @@
 {"ts":"2026-12-20T22:06:47.263Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"model","attempt":1,"latencyMs":51200,"tokens":{"inputTokens":409,"outputTokens":376,"reasoningTokens":3807,"totalTokens":4592},"summary":"reporter answered by z-ai/glm-5.3:free in 51200 ms"}
 {"ts":"2026-12-20T22:06:47.265Z","agent":"reporter","event":"report.written","file":"reports/2026-12-20.md","path":"model","summary":"morning report reports/2026-12-20.md (model)"}
 {"ts":"2026-12-20T22:06:47.265Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
+{"ts":"2026-12-20T22:06:51.600Z","agent":"crew","event":"cycle.end","cycle":"20261220T220548","status":"succeeded","summary":"cycle 20261220T220548 succeeded"}
