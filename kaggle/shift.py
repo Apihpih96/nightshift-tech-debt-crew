@@ -2,13 +2,15 @@
 # Why Kaggle: GitHub Actions is locked on this account by a billing issue, so the crew cannot run there.
 # Secrets come only from Kaggle Secrets (OPENROUTER_API_KEY, GH_PAT); they are never printed:
 # every line written to stdout or to the shift log passes through redact().
+# Note: the copy that ran the Dec 20-21 shift (Kaggle version 2) used /tmp/nightshift and a credential.helper
+# one-liner; those two lines were changed here afterwards to clear SonarQube findings S5443/S2068. Same behaviour.
 import datetime, os, subprocess, sys, threading, time, urllib.request, re, shutil
 
 REPO = "Apihpih96/nightshift-tech-debt-crew"
 SHIFT_SECONDS = int(os.environ.get("SHIFT_SECONDS", str(6 * 3600 + 15 * 60)))  # 6 h 15 min
 CYCLE_EVERY = int(os.environ.get("CYCLE_EVERY", str(30 * 60)))                   # a cycle starts every 30 min
 CYCLE_TIMEOUT = 50 * 60                                                           # same cap as the Actions job
-WORK = "/tmp/nightshift"
+WORK = os.path.join(os.path.expanduser("~"), "nightshift")  # private to the notebook user
 APP = f"{WORK}/repo"
 STATE = f"{WORK}/crew-state"
 T0 = datetime.datetime.now(datetime.timezone.utc)
@@ -84,8 +86,13 @@ log("node " + sh(["node", "--version"], quiet=True).stdout.strip())
 # ---- git auth (token read from env by a credential helper; never in a URL or on disk) ---------------
 sh(["git", "config", "--global", "user.name", "night-crew[bot]"])
 sh(["git", "config", "--global", "user.email", "night-crew-bot@users.noreply.github.com"])
-sh(["git", "config", "--global", "credential.helper", '!f() { echo username=x-access-token; echo "password=$GH_PAT"; }; f'])
-sh(["git", "clone", "-q", f"https://github.com/{REPO}.git", APP])
+# GIT_ASKPASS answers git's prompt with the token from the environment (nothing hard-coded or stored).
+ASKPASS = os.path.join(WORK, "askpass.sh")
+with open(ASKPASS, "w") as f:
+    f.write('#!/bin/sh\nprintf "%s" "$GH_PAT"\n')
+os.chmod(ASKPASS, 0o700)
+ENV["GIT_ASKPASS"] = ASKPASS
+sh(["git", "clone", "-q", f"https://x-access-token@github.com/{REPO}.git", APP])
 log("cloned main at " + sh(["git", "rev-parse", "--short", "HEAD"], cwd=APP, quiet=True).stdout.strip())
 sh(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=APP, quiet=True, timeout=900)
 
