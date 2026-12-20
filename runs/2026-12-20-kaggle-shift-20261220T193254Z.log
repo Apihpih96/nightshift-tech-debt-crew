@@ -95,3 +95,23 @@
 [2026-12-20T20:37:25.142Z] reporter step.done: reporter finished
 [2026-12-20T20:37:29.432Z] crew cycle.end: cycle 20261220T203548 succeeded
 [2026-12-20T20:37:29+00:00] shift cycle 3: exit code 0
+[2026-12-20T20:37:32+00:00] shift published run log to main (cycle 3)
+[2026-12-20T20:37:32+00:00] shift idle 1693s until the next cycle; shift ends in 313 min
+[2026-12-20T21:05:46+00:00] shift cycle 4: npm run crew
+[2026-12-20T21:05:48.614Z] crew cycle.start: cycle 20261220T210548 started
+[2026-12-20T21:05:50.108Z] scout step.start: scout started
+[2026-12-20T21:05:50.379Z] scout issues.found: 2 open issues, main quality gate OK
+[2026-12-20T21:05:50.380Z] scout step.done: scout finished
+[2026-12-20T21:05:51.801Z] triage step.start: triage started
+[2026-12-20T21:05:51.803Z] triage issues.sorted: 0 safe for Tirion, 0 deferred, 2 left for humans (rules)
+[2026-12-20T21:05:51.804Z] triage step.done: triage finished
+[2026-12-20T21:05:53.217Z] fixer step.start: fixer started
+[2026-12-20T21:05:53.218Z] fixer step.done: fixer finished
+[2026-12-20T21:05:54.728Z] gatekeeper step.start: gatekeeper started
+[2026-12-20T21:05:54.995Z] gatekeeper step.done: gatekeeper finished
+[2026-12-20T21:05:56.408Z] reporter step.start: reporter started
+[2026-12-20T21:06:14.502Z] reporter model.call: reporter answered by z-ai/glm-5.3:free in 18083 ms
+[2026-12-20T21:06:14.504Z] reporter report.written: morning report reports/2026-12-20.md (model)
+[2026-12-20T21:06:14.504Z] reporter step.done: reporter finished
+[2026-12-20T21:06:18.779Z] crew cycle.end: cycle 20261220T210548 succeeded
+[2026-12-20T21:06:18+00:00] shift cycle 4: exit code 0
