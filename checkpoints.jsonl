@@ -45,3 +45,4 @@
 {"ts":"2026-12-20T22:05:54.624Z","cycleId":"20261220T220548","phase":"after_superstep","superstep":4,"completed":["input","scout","triage","fixer","gatekeeper"],"next":["reporter"]}
 {"ts":"2026-12-20T22:06:47.267Z","cycleId":"20261220T220548","phase":"after_superstep","superstep":5,"completed":["input","scout","triage","fixer","gatekeeper","reporter"],"next":["final"]}
 {"ts":"2026-12-20T22:06:48.827Z","cycleId":"20261220T220548","phase":"after_superstep","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
+{"ts":"2026-12-20T22:06:50.202Z","cycleId":"20261220T220548","phase":"finished","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
