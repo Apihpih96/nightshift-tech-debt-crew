@@ -35,3 +35,4 @@
 {"ts":"2026-12-20T20:05:55.727Z","agent":"triage","event":"step.done","summary":"triage finished"}
 {"ts":"2026-12-20T20:05:57.178Z","agent":"fixer","event":"step.start","summary":"fixer started"}
 {"ts":"2026-12-20T20:05:59.120Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kmS4BhAzsQjpLw","rule":"javascript:S7773","file":"src/sample/inventory.mjs","line":7,"summary":"Tirion fixing javascript:S7773 at src/sample/inventory.mjs:7"}
+{"ts":"2026-12-20T20:06:04.813Z","agent":"fixer","event":"tirion.rejected","issue":"AaKAP8kmS4BhAzsQjpLw","summary":"Tirion exited with 1"}
