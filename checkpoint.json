@@ -1,29 +1,32 @@
 {
   "cycleId": "20261220T200549",
   "workflowRunId": "workflow_run_6395456a-99c6-4d82-b2dd-7e2e9e4fdfdb",
-  "savedAt": "2026-12-20T20:05:55.728Z",
+  "savedAt": "2026-12-20T20:06:11.694Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_c84ab672-03ae-4e0c-89bd-c68a1bcb2dcb",
+    "id": "workflow_checkpoint_0e91e19b-4ccf-4c4e-85f9-3e8bc661154f",
     "phase": "after_superstep",
-    "superstep": 2,
-    "createdAt": "2026-12-20T20:05:55.728Z",
+    "superstep": 3,
+    "createdAt": "2026-12-20T20:06:11.693Z",
     "completedNodeIds": [
       "input",
       "scout",
-      "triage"
+      "triage",
+      "fixer"
     ],
     "scheduledNodeIds": [
       "input",
       "scout",
-      "triage"
+      "triage",
+      "fixer"
     ],
     "matchedEdgeIds": [
       "input-scout",
       "scout-triage",
-      "triage-fixer"
+      "triage-fixer",
+      "fixer-gatekeeper"
     ],
     "nextNodeIds": [
-      "fixer"
+      "gatekeeper"
     ],
     "state": {
       "input": {
@@ -124,6 +127,30 @@
           },
           "metadata": {
             "durationMs": 3631
+          }
+        },
+        "fixer": {
+          "id": "tool_call_4eb878eb-a20e-4234-b738-f2eec6af71ef",
+          "name": "fixer",
+          "ok": true,
+          "content": {
+            "results": [
+              {
+                "key": "AaKAP8kmS4BhAzsQjpLw",
+                "status": "failed",
+                "reason": "Tirion exited with 1",
+                "branch": "fix/AaKAP8kmS4BhAzsQjpLw"
+              },
+              {
+                "key": "AaKAP8kpS4BhAzsQjpLx",
+                "status": "failed",
+                "reason": "Tirion exited with 1",
+                "branch": "fix/AaKAP8kpS4BhAzsQjpLx"
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 14515
           }
         }
       },
@@ -387,6 +414,110 @@
             },
             "metadata": {
               "durationMs": 3631
+            }
+          }
+        },
+        {
+          "nodeId": "fixer",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-20T20:05:57.176Z",
+          "endedAt": "2026-12-20T20:06:11.693Z",
+          "input": {
+            "id": "tool_call_771e23e5-75d7-4162-a2a2-37c037948874",
+            "name": "triage",
+            "ok": true,
+            "content": {
+              "selected": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL",
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "file": "src/sample/inventory.mjs",
+                  "line": 7,
+                  "effort": "2min",
+                  "tags": [
+                    "convention",
+                    "editable-source",
+                    "es2015"
+                  ],
+                  "why": "prefer Number static methods"
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL",
+                  "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                  "file": "src/sample/orders.mjs",
+                  "line": 15,
+                  "effort": "2min",
+                  "tags": [
+                    "convention",
+                    "editable-source",
+                    "es2015"
+                  ],
+                  "why": "prefer Number static methods"
+                }
+              ],
+              "deferred": [],
+              "skipped": [],
+              "skippedByReason": {},
+              "triagePath": "fallback"
+            },
+            "metadata": {
+              "durationMs": 3631
+            }
+          },
+          "output": {
+            "id": "tool_call_4eb878eb-a20e-4234-b738-f2eec6af71ef",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "status": "failed",
+                  "reason": "Tirion exited with 1",
+                  "branch": "fix/AaKAP8kmS4BhAzsQjpLw"
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "status": "failed",
+                  "reason": "Tirion exited with 1",
+                  "branch": "fix/AaKAP8kpS4BhAzsQjpLx"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 14515
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4eb878eb-a20e-4234-b738-f2eec6af71ef",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "status": "failed",
+                  "reason": "Tirion exited with 1",
+                  "branch": "fix/AaKAP8kmS4BhAzsQjpLw"
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "status": "failed",
+                  "reason": "Tirion exited with 1",
+                  "branch": "fix/AaKAP8kpS4BhAzsQjpLx"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 14515
             }
           }
         }

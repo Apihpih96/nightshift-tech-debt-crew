@@ -37,3 +37,5 @@
 {"ts":"2026-12-20T20:05:59.120Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kmS4BhAzsQjpLw","rule":"javascript:S7773","file":"src/sample/inventory.mjs","line":7,"summary":"Tirion fixing javascript:S7773 at src/sample/inventory.mjs:7"}
 {"ts":"2026-12-20T20:06:04.813Z","agent":"fixer","event":"tirion.rejected","issue":"AaKAP8kmS4BhAzsQjpLw","summary":"Tirion exited with 1"}
 {"ts":"2026-12-20T20:06:06.552Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kpS4BhAzsQjpLx","rule":"javascript:S7773","file":"src/sample/orders.mjs","line":15,"summary":"Tirion fixing javascript:S7773 at src/sample/orders.mjs:15"}
+{"ts":"2026-12-20T20:06:11.692Z","agent":"fixer","event":"tirion.rejected","issue":"AaKAP8kpS4BhAzsQjpLx","summary":"Tirion exited with 1"}
+{"ts":"2026-12-20T20:06:11.692Z","agent":"fixer","event":"step.done","summary":"fixer finished"}
