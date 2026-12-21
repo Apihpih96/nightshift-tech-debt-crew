@@ -77,3 +77,4 @@
 {"ts":"2026-12-21T00:05:55.024Z","cycleId":"20261221T000548","phase":"after_superstep","superstep":4,"completed":["input","scout","triage","fixer","gatekeeper"],"next":["reporter"]}
 {"ts":"2026-12-21T00:06:04.933Z","cycleId":"20261221T000548","phase":"after_superstep","superstep":5,"completed":["input","scout","triage","fixer","gatekeeper","reporter"],"next":["final"]}
 {"ts":"2026-12-21T00:06:06.477Z","cycleId":"20261221T000548","phase":"after_superstep","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
+{"ts":"2026-12-21T00:06:07.917Z","cycleId":"20261221T000548","phase":"finished","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
