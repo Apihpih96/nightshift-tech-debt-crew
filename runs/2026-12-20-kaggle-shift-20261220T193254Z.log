@@ -216,3 +216,24 @@
 [2026-12-20T23:35:56.154Z] reporter step.done: reporter finished
 [2026-12-20T23:36:00.368Z] crew cycle.end: cycle 20261220T233548 succeeded
 [2026-12-20T23:36:00+00:00] shift cycle 9: exit code 0
+[2026-12-20T23:36:03+00:00] shift published run log to main (cycle 9)
+[2026-12-20T23:36:03+00:00] shift idle 1782s until the next cycle; shift ends in 134 min
+[2026-12-21T00:05:46+00:00] shift cycle 10: npm run crew
+[2026-12-21T00:05:48.691Z] crew cycle.start: cycle 20261221T000548 started
+[2026-12-21T00:05:50.252Z] scout step.start: scout started
+[2026-12-21T00:05:50.407Z] scout issues.found: 2 open issues, main quality gate OK
+[2026-12-21T00:05:50.407Z] scout step.done: scout finished
+[2026-12-21T00:05:51.962Z] triage step.start: triage started
+[2026-12-21T00:05:51.964Z] triage issues.sorted: 0 safe for Tirion, 0 deferred, 2 left for humans (rules)
+[2026-12-21T00:05:51.965Z] triage step.done: triage finished
+[2026-12-21T00:05:53.355Z] fixer step.start: fixer started
+[2026-12-21T00:05:53.356Z] fixer step.done: fixer finished
+[2026-12-21T00:05:54.764Z] gatekeeper step.start: gatekeeper started
+[2026-12-21T00:05:55.022Z] gatekeeper step.done: gatekeeper finished
+[2026-12-21T00:05:56.473Z] reporter step.start: reporter started
+[2026-12-21T00:06:04.928Z] reporter model.error: reporter model attempt 1 failed: rate_limited
+[2026-12-21T00:06:04.929Z] reporter model.call: reporter used its deterministic fallback (rate_limited)
+[2026-12-21T00:06:04.930Z] reporter report.written: morning report reports/2026-12-21.md (fallback)
+[2026-12-21T00:06:04.930Z] reporter step.done: reporter finished
+[2026-12-21T00:06:09.352Z] crew cycle.end: cycle 20261221T000548 succeeded
+[2026-12-21T00:06:09+00:00] shift cycle 10: exit code 0
