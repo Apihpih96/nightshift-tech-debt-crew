@@ -8,3 +8,27 @@
 [2026-12-21T02:48:24+00:00]       Your branch is up to date with 'origin/state'.
 [2026-12-21T02:48:24+00:00]       
 [2026-12-21T02:48:24+00:00]       nothing to commit, working tree clean
+[2026-12-21T02:48:26+00:00] shift published run log to main (plug start)
+[2026-12-21T02:48:26+00:00] shift pull-the-plug test: kill the crew mid-step (fixer), restart, resume
+[2026-12-21T02:48:31.647Z] crew cycle.start: cycle 20261221T024831 started
+[2026-12-21T02:48:33.012Z] scout step.start: scout started
+[2026-12-21T02:48:48.439Z] scout issues.found: 2 open issues, main quality gate OK
+[2026-12-21T02:48:48.439Z] scout step.done: scout finished
+[2026-12-21T02:48:49.701Z] triage step.start: triage started
+[2026-12-21T02:49:04.715Z] triage issues.sorted: 0 safe for Tirion, 0 deferred, 2 left for humans (rules)
+[2026-12-21T02:49:04.715Z] triage step.done: triage finished
+[2026-12-21T02:49:06.042Z] fixer step.start: fixer started
+[2026-12-21T02:49:06.088Z] system plug.pulled: process killed (SIGKILL) in the middle of the fixer step
+[2026-12-21T02:49:08.589Z] crew cycle.resumed: picked up cycle 20261221T024831 from its last saved step; done [input, scout, triage], next [fixer]
+[2026-12-21T02:49:08.620Z] fixer step.start: fixer started
+[2026-12-21T02:49:23.627Z] fixer step.done: fixer finished
+[2026-12-21T02:49:25.153Z] gatekeeper step.start: gatekeeper started
+[2026-12-21T02:49:40.393Z] gatekeeper step.done: gatekeeper finished
+[2026-12-21T02:49:41.747Z] reporter step.start: reporter started
+[2026-12-21T02:50:03.218Z] reporter model.error: reporter model attempt 1 failed: rate_limited
+[2026-12-21T02:50:03.219Z] reporter model.call: reporter used its deterministic fallback (rate_limited)
+[2026-12-21T02:50:03.221Z] reporter report.written: morning report reports/2026-12-21.md (fallback)
+[2026-12-21T02:50:03.221Z] reporter step.done: reporter finished
+[2026-12-21T02:50:07.011Z] crew cycle.end: cycle 20261221T024831 succeeded
+[2026-12-21T02:50:07.041Z] system plug.recovered: restarted process finished with exit code 0
+[2026-12-21T02:50:07+00:00] shift pull-the-plug test finished with exit code 0
