@@ -83,3 +83,5 @@
 {"ts":"2026-12-21T02:50:03.219Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"fallback","reason":"rate_limited","summary":"reporter used its deterministic fallback (rate_limited)"}
 {"ts":"2026-12-21T02:50:03.221Z","agent":"reporter","event":"report.written","file":"reports/2026-12-21.md","path":"fallback","summary":"morning report reports/2026-12-21.md (fallback)"}
 {"ts":"2026-12-21T02:50:03.221Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
+{"ts":"2026-12-21T02:50:07.011Z","agent":"crew","event":"cycle.end","cycle":"20261221T024831","status":"succeeded","summary":"cycle 20261221T024831 succeeded"}
+{"ts":"2026-12-21T02:50:07.041Z","agent":"system","event":"plug.recovered","target":"fixer","exitCode":0,"summary":"restarted process finished with exit code 0"}
