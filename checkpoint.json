@@ -1,23 +1,26 @@
 {
   "cycleId": "20261221T024831",
   "workflowRunId": "workflow_run_87764cd8-7fa4-4f55-b17b-f98fdf7fed75",
-  "savedAt": "2026-12-21T02:48:31.670Z",
+  "savedAt": "2026-12-21T02:48:48.441Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_1fce9f02-c04d-40e9-a678-bc28adea6294",
+    "id": "workflow_checkpoint_570d0e24-31f3-4258-9df4-ef37459555ba",
     "phase": "after_superstep",
-    "superstep": 0,
-    "createdAt": "2026-12-21T02:48:31.670Z",
+    "superstep": 1,
+    "createdAt": "2026-12-21T02:48:48.441Z",
     "completedNodeIds": [
-      "input"
+      "input",
+      "scout"
     ],
     "scheduledNodeIds": [
-      "input"
+      "input",
+      "scout"
     ],
     "matchedEdgeIds": [
-      "input-scout"
+      "input-scout",
+      "scout-triage"
     ],
     "nextNodeIds": [
-      "scout"
+      "triage"
     ],
     "state": {
       "input": {
@@ -28,6 +31,49 @@
         "input": {
           "cycleId": "20261221T024831",
           "startedAt": "2026-12-21T02:48:31.656Z"
+        },
+        "scout": {
+          "id": "tool_call_d7ab338e-1211-4894-bed9-aa9fa928f178",
+          "name": "scout",
+          "ok": true,
+          "content": {
+            "issues": [
+              {
+                "key": "AaKAP8kmS4BhAzsQjpLw",
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "type": "CODE_SMELL",
+                "message": "Prefer `Number.parseInt` over `parseInt`.",
+                "file": "src/sample/inventory.mjs",
+                "line": 7,
+                "effort": "2min",
+                "tags": [
+                  "convention",
+                  "editable-source",
+                  "es2015"
+                ]
+              },
+              {
+                "key": "AaKAP8kpS4BhAzsQjpLx",
+                "rule": "javascript:S7773",
+                "severity": "MINOR",
+                "type": "CODE_SMELL",
+                "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                "file": "src/sample/orders.mjs",
+                "line": 15,
+                "effort": "2min",
+                "tags": [
+                  "convention",
+                  "editable-source",
+                  "es2015"
+                ]
+              }
+            ],
+            "mainGate": "OK"
+          },
+          "metadata": {
+            "durationMs": 15429
+          }
         }
       },
       "steps": [
@@ -46,6 +92,105 @@
             "cycleId": "20261221T024831",
             "startedAt": "2026-12-21T02:48:31.656Z"
           }
+        },
+        {
+          "nodeId": "scout",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T02:48:33.006Z",
+          "endedAt": "2026-12-21T02:48:48.440Z",
+          "input": {
+            "cycleId": "20261221T024831",
+            "startedAt": "2026-12-21T02:48:31.656Z"
+          },
+          "output": {
+            "id": "tool_call_d7ab338e-1211-4894-bed9-aa9fa928f178",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "issues": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL",
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "file": "src/sample/inventory.mjs",
+                  "line": 7,
+                  "effort": "2min",
+                  "tags": [
+                    "convention",
+                    "editable-source",
+                    "es2015"
+                  ]
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL",
+                  "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                  "file": "src/sample/orders.mjs",
+                  "line": 15,
+                  "effort": "2min",
+                  "tags": [
+                    "convention",
+                    "editable-source",
+                    "es2015"
+                  ]
+                }
+              ],
+              "mainGate": "OK"
+            },
+            "metadata": {
+              "durationMs": 15429
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d7ab338e-1211-4894-bed9-aa9fa928f178",
+            "name": "scout",
+            "ok": true,
+            "content": {
+              "issues": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL",
+                  "message": "Prefer `Number.parseInt` over `parseInt`.",
+                  "file": "src/sample/inventory.mjs",
+                  "line": 7,
+                  "effort": "2min",
+                  "tags": [
+                    "convention",
+                    "editable-source",
+                    "es2015"
+                  ]
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "rule": "javascript:S7773",
+                  "severity": "MINOR",
+                  "type": "CODE_SMELL",
+                  "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+                  "file": "src/sample/orders.mjs",
+                  "line": 15,
+                  "effort": "2min",
+                  "tags": [
+                    "convention",
+                    "editable-source",
+                    "es2015"
+                  ]
+                }
+              ],
+              "mainGate": "OK"
+            },
+            "metadata": {
+              "durationMs": 15429
+            }
+          },
+          "attempts": 1
         }
       ]
     },
