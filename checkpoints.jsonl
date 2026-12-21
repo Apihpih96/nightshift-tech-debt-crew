@@ -79,3 +79,4 @@
 {"ts":"2026-12-21T00:06:06.477Z","cycleId":"20261221T000548","phase":"after_superstep","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
 {"ts":"2026-12-21T00:06:07.917Z","cycleId":"20261221T000548","phase":"finished","superstep":6,"completed":["input","scout","triage","fixer","gatekeeper","reporter","final"],"next":[]}
 {"ts":"2026-12-21T00:35:48.680Z","cycleId":"20261221T003548","phase":"after_superstep","superstep":0,"completed":["input"],"next":["scout"]}
+{"ts":"2026-12-21T00:35:50.558Z","cycleId":"20261221T003548","phase":"after_superstep","superstep":1,"completed":["input","scout"],"next":["triage"]}
