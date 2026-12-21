@@ -1,29 +1,32 @@
 {
   "cycleId": "20261221T024831",
-  "workflowRunId": "workflow_run_87764cd8-7fa4-4f55-b17b-f98fdf7fed75",
-  "savedAt": "2026-12-21T02:49:04.717Z",
+  "workflowRunId": "workflow_run_e5f62d2e-c51d-4c15-b8e7-5492688b40dc",
+  "savedAt": "2026-12-21T02:49:23.634Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_9d31171f-4025-4ac6-a538-e6eb2157cf3f",
+    "id": "workflow_checkpoint_4b278b1a-1583-404c-aa5a-cac57619f6b9",
     "phase": "after_superstep",
-    "superstep": 2,
-    "createdAt": "2026-12-21T02:49:04.716Z",
+    "superstep": 3,
+    "createdAt": "2026-12-21T02:49:23.632Z",
     "completedNodeIds": [
       "input",
       "scout",
-      "triage"
+      "triage",
+      "fixer"
     ],
     "scheduledNodeIds": [
       "input",
       "scout",
-      "triage"
+      "triage",
+      "fixer"
     ],
     "matchedEdgeIds": [
       "input-scout",
       "scout-triage",
-      "triage-fixer"
+      "triage-fixer",
+      "fixer-gatekeeper"
     ],
     "nextNodeIds": [
-      "fixer"
+      "gatekeeper"
     ],
     "state": {
       "input": {
@@ -107,6 +110,17 @@
           "metadata": {
             "durationMs": 15015
           }
+        },
+        "fixer": {
+          "id": "tool_call_9efa2e45-4f89-44a3-a983-8265ad1ae53c",
+          "name": "fixer",
+          "ok": true,
+          "content": {
+            "results": []
+          },
+          "metadata": {
+            "durationMs": 15008
+          }
         }
       },
       "steps": [
@@ -138,49 +152,6 @@
             "startedAt": "2026-12-21T02:48:31.656Z"
           },
           "output": {
-            "id": "tool_call_d7ab338e-1211-4894-bed9-aa9fa928f178",
-            "name": "scout",
-            "ok": true,
-            "content": {
-              "issues": [
-                {
-                  "key": "AaKAP8kmS4BhAzsQjpLw",
-                  "rule": "javascript:S7773",
-                  "severity": "MINOR",
-                  "type": "CODE_SMELL",
-                  "message": "Prefer `Number.parseInt` over `parseInt`.",
-                  "file": "src/sample/inventory.mjs",
-                  "line": 7,
-                  "effort": "2min",
-                  "tags": [
-                    "convention",
-                    "editable-source",
-                    "es2015"
-                  ]
-                },
-                {
-                  "key": "AaKAP8kpS4BhAzsQjpLx",
-                  "rule": "javascript:S7773",
-                  "severity": "MINOR",
-                  "type": "CODE_SMELL",
-                  "message": "Prefer `Number.parseFloat` over `parseFloat`.",
-                  "file": "src/sample/orders.mjs",
-                  "line": 15,
-                  "effort": "2min",
-                  "tags": [
-                    "convention",
-                    "editable-source",
-                    "es2015"
-                  ]
-                }
-              ],
-              "mainGate": "OK"
-            },
-            "metadata": {
-              "durationMs": 15429
-            }
-          },
-          "toolResult": {
             "id": "tool_call_d7ab338e-1211-4894-bed9-aa9fa928f178",
             "name": "scout",
             "ok": true,
@@ -304,8 +275,16 @@
             "metadata": {
               "durationMs": 15015
             }
-          },
-          "toolResult": {
+          }
+        },
+        {
+          "nodeId": "fixer",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T02:49:08.612Z",
+          "endedAt": "2026-12-21T02:49:23.630Z",
+          "input": {
             "id": "tool_call_c1142b8d-b68f-4bfc-8f37-1bae8ff1e34b",
             "name": "triage",
             "ok": true,
@@ -333,6 +312,28 @@
             },
             "metadata": {
               "durationMs": 15015
+            }
+          },
+          "output": {
+            "id": "tool_call_9efa2e45-4f89-44a3-a983-8265ad1ae53c",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": []
+            },
+            "metadata": {
+              "durationMs": 15008
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9efa2e45-4f89-44a3-a983-8265ad1ae53c",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": []
+            },
+            "metadata": {
+              "durationMs": 15008
             }
           }
         }
