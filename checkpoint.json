@@ -1,12 +1,12 @@
 {
   "cycleId": "20261221T013548",
   "workflowRunId": "workflow_run_49e757ac-d12a-4d0c-aca6-09b77a729960",
-  "savedAt": "2026-12-21T01:35:57.536Z",
+  "savedAt": "2026-12-21T01:35:58.926Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_eea895ba-1ce6-4b93-9cdf-5733fc7ae227",
-    "phase": "after_superstep",
+    "id": "workflow_checkpoint_8d69f7dc-503e-44da-987e-f5b36a30c569",
+    "phase": "finished",
     "superstep": 6,
-    "createdAt": "2026-12-21T01:35:57.536Z",
+    "createdAt": "2026-12-21T01:35:58.926Z",
     "completedNodeIds": [
       "input",
       "scout",
