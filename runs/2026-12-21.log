@@ -9,3 +9,8 @@
 {"ts":"2026-12-21T00:05:53.356Z","agent":"fixer","event":"step.done","summary":"fixer finished"}
 {"ts":"2026-12-21T00:05:54.764Z","agent":"gatekeeper","event":"step.start","summary":"gatekeeper started"}
 {"ts":"2026-12-21T00:05:55.022Z","agent":"gatekeeper","event":"step.done","summary":"gatekeeper finished"}
+{"ts":"2026-12-21T00:05:56.473Z","agent":"reporter","event":"step.start","summary":"reporter started"}
+{"ts":"2026-12-21T00:06:04.928Z","agent":"reporter","event":"model.error","model":"z-ai/glm-5.3:free","attempt":1,"reason":"rate_limited","error":"Model provider openrouter:z-ai/glm-5.3:free failed: 429 {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Decart\",\"is_byok\":false,\"provider_error_code\":\"overloaded\",\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provi","latencyMs":8443,"summary":"reporter model attempt 1 failed: rate_limited"}
+{"ts":"2026-12-21T00:06:04.929Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"fallback","reason":"rate_limited","summary":"reporter used its deterministic fallback (rate_limited)"}
+{"ts":"2026-12-21T00:06:04.930Z","agent":"reporter","event":"report.written","file":"reports/2026-12-21.md","path":"fallback","summary":"morning report reports/2026-12-21.md (fallback)"}
+{"ts":"2026-12-21T00:06:04.930Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
