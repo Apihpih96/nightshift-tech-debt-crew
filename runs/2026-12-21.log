@@ -15,3 +15,4 @@
 {"ts":"2026-12-21T00:06:04.930Z","agent":"reporter","event":"report.written","file":"reports/2026-12-21.md","path":"fallback","summary":"morning report reports/2026-12-21.md (fallback)"}
 {"ts":"2026-12-21T00:06:04.930Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
 {"ts":"2026-12-21T00:06:09.352Z","agent":"crew","event":"cycle.end","cycle":"20261221T000548","status":"succeeded","summary":"cycle 20261221T000548 succeeded"}
+{"ts":"2026-12-21T00:35:48.657Z","agent":"crew","event":"cycle.start","cycle":"20261221T003548","summary":"cycle 20261221T003548 started"}
