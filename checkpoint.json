@@ -1,19 +1,20 @@
 {
   "cycleId": "20261221T024831",
   "workflowRunId": "workflow_run_e5f62d2e-c51d-4c15-b8e7-5492688b40dc",
-  "savedAt": "2026-12-21T02:50:03.224Z",
+  "savedAt": "2026-12-21T02:50:04.514Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_3d1734d9-6f03-43a9-8bdd-c8a5f09fa192",
+    "id": "workflow_checkpoint_9f8109d8-a404-46be-847f-b44ec57cf92f",
     "phase": "after_superstep",
-    "superstep": 5,
-    "createdAt": "2026-12-21T02:50:03.222Z",
+    "superstep": 6,
+    "createdAt": "2026-12-21T02:50:04.513Z",
     "completedNodeIds": [
       "input",
       "scout",
       "triage",
       "fixer",
       "gatekeeper",
-      "reporter"
+      "reporter",
+      "final"
     ],
     "scheduledNodeIds": [
       "input",
@@ -21,7 +22,8 @@
       "triage",
       "fixer",
       "gatekeeper",
-      "reporter"
+      "reporter",
+      "final"
     ],
     "matchedEdgeIds": [
       "input-scout",
@@ -31,9 +33,7 @@
       "gatekeeper-reporter",
       "reporter-final"
     ],
-    "nextNodeIds": [
-      "final"
-    ],
+    "nextNodeIds": [],
     "state": {
       "input": {
         "cycleId": "20261221T024831",
@@ -152,6 +152,10 @@
           "metadata": {
             "durationMs": 21475
           }
+        },
+        "final": {
+          "file": "reports/2026-12-21.md",
+          "path": "fallback"
         }
       },
       "steps": [
@@ -457,6 +461,22 @@
             "metadata": {
               "durationMs": 21475
             }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 6,
+          "startedAt": "2026-12-21T02:50:04.511Z",
+          "endedAt": "2026-12-21T02:50:04.513Z",
+          "input": {
+            "file": "reports/2026-12-21.md",
+            "path": "fallback"
+          },
+          "output": {
+            "file": "reports/2026-12-21.md",
+            "path": "fallback"
           }
         }
       ]
