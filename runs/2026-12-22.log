@@ -29,3 +29,4 @@
 {"ts":"2026-12-22T09:57:52.442Z","agent":"triage","event":"model.call","model":"z-ai/glm-5.3:free","path":"memo","latencyMs":0,"summary":"triage reused its answer for the same input (no model call)"}
 {"ts":"2026-12-22T09:57:52.443Z","agent":"triage","event":"issues.sorted","path":"memo","selected":["AaKAP8kmS4BhAzsQjpLw","AaKAP8kpS4BhAzsQjpLx"],"summary":"2 safe for Tirion, 0 deferred, 0 left for humans (memo)"}
 {"ts":"2026-12-22T09:57:52.444Z","agent":"triage","event":"step.done","summary":"triage finished"}
+{"ts":"2026-12-22T09:57:53.963Z","agent":"fixer","event":"step.start","summary":"fixer started"}

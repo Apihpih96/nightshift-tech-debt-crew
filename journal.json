@@ -1,13 +1,13 @@
 {
   "issues": {
     "AaKAP8kmS4BhAzsQjpLw": {
-      "status": "failed",
-      "attempts": 1,
+      "status": "fixing",
+      "attempts": 2,
       "branch": "fix/AaKAP8kmS4BhAzsQjpLw",
       "rule": "javascript:S7773",
       "file": "src/sample/inventory.mjs",
       "line": 7,
-      "updatedAt": "2026-12-22T09:51:23.464Z",
+      "updatedAt": "2026-12-22T09:57:54.195Z",
       "reason": "Tirion touched other files: rc/sample/inventory.mjs",
       "previous": {
         "status": "failed",
