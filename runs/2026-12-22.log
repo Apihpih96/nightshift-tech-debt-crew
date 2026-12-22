@@ -21,3 +21,4 @@
 {"ts":"2026-12-22T09:54:44.701Z","agent":"reporter","event":"report.written","file":"reports/2026-12-22.md","path":"model","summary":"morning report reports/2026-12-22.md (model)"}
 {"ts":"2026-12-22T09:54:44.701Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
 {"ts":"2026-12-22T09:54:49.269Z","agent":"crew","event":"cycle.end","cycle":"20261222T094817","status":"succeeded","summary":"cycle 20261222T094817 succeeded"}
+{"ts":"2026-12-22T09:57:48.410Z","agent":"crew","event":"cycle.start","cycle":"20261222T095748","summary":"cycle 20261222T095748 started"}
