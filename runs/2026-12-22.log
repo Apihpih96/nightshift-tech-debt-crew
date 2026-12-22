@@ -8,3 +8,4 @@
 {"ts":"2026-12-22T09:49:21.157Z","agent":"triage","event":"model.call","model":"z-ai/glm-5.3:free","path":"model","attempt":1,"latencyMs":60281,"tokens":{"inputTokens":580,"outputTokens":203,"reasoningTokens":3931,"totalTokens":4714},"summary":"triage answered by z-ai/glm-5.3:free in 60281 ms"}
 {"ts":"2026-12-22T09:49:21.159Z","agent":"triage","event":"issues.sorted","path":"model","selected":["AaKAP8kmS4BhAzsQjpLw","AaKAP8kpS4BhAzsQjpLx"],"summary":"2 safe for Tirion, 0 deferred, 0 left for humans (model)"}
 {"ts":"2026-12-22T09:49:21.160Z","agent":"triage","event":"step.done","summary":"triage finished"}
+{"ts":"2026-12-22T09:49:22.647Z","agent":"fixer","event":"step.start","summary":"fixer started"}

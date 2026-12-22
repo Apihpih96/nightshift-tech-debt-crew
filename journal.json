@@ -1,13 +1,13 @@
 {
   "issues": {
     "AaKAP8kmS4BhAzsQjpLw": {
-      "status": "reset",
-      "attempts": 0,
+      "status": "fixing",
+      "attempts": 1,
       "branch": "fix/AaKAP8kmS4BhAzsQjpLw",
       "rule": "javascript:S7773",
       "file": "src/sample/inventory.mjs",
       "line": 7,
-      "updatedAt": "2026-12-22T09:43:08.017Z",
+      "updatedAt": "2026-12-22T09:49:22.884Z",
       "reason": null,
       "previous": {
         "status": "failed",
