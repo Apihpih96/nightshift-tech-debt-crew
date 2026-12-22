@@ -9,3 +9,4 @@
 {"ts":"2026-12-22T09:49:21.159Z","agent":"triage","event":"issues.sorted","path":"model","selected":["AaKAP8kmS4BhAzsQjpLw","AaKAP8kpS4BhAzsQjpLx"],"summary":"2 safe for Tirion, 0 deferred, 0 left for humans (model)"}
 {"ts":"2026-12-22T09:49:21.160Z","agent":"triage","event":"step.done","summary":"triage finished"}
 {"ts":"2026-12-22T09:49:22.647Z","agent":"fixer","event":"step.start","summary":"fixer started"}
+{"ts":"2026-12-22T09:49:24.361Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kmS4BhAzsQjpLw","rule":"javascript:S7773","file":"src/sample/inventory.mjs","line":7,"summary":"Tirion fixing javascript:S7773 at src/sample/inventory.mjs:7"}
