@@ -12,7 +12,7 @@ export function orderTotal(lines) {
 }
 
 export function discountPercent(code) {
-  const percent = parseFloat(code.replace(/[^0-9.]/g, ""));
+  const percent = Number.parseFloat(code.replace(/[^0-9.]/g, ""));
   return Number.isNaN(percent) ? 0 : Math.min(percent, 50);
 }
 
