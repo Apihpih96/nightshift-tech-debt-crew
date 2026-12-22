@@ -8,3 +8,24 @@
 [2026-12-22T10:22:29+00:00]       Your branch is up to date with 'origin/state'.
 [2026-12-22T10:22:29+00:00]       
 [2026-12-22T10:22:29+00:00]       nothing to commit, working tree clean
+[2026-12-22T10:22:32+00:00] shift published run log to main (start)
+[2026-12-22T10:22:32+00:00] shift cycle 1: npm run crew
+[2026-12-22T10:22:34.606Z] crew cycle.start: cycle 20261222T102234 started
+[2026-12-22T10:22:36.491Z] scout step.start: scout started
+[2026-12-22T10:22:37.465Z] scout issues.found: 2 open issues, main quality gate OK
+[2026-12-22T10:22:37.465Z] scout step.done: scout finished
+[2026-12-22T10:22:39.341Z] triage step.start: triage started
+[2026-12-22T10:22:39.342Z] triage issues.sorted: 0 safe for Tirion, 0 deferred, 2 left for humans (rules)
+[2026-12-22T10:22:39.343Z] triage step.done: triage finished
+[2026-12-22T10:22:41.190Z] fixer step.start: fixer started
+[2026-12-22T10:22:41.191Z] fixer step.done: fixer finished
+[2026-12-22T10:22:43.036Z] gatekeeper step.start: gatekeeper started
+[2026-12-22T10:22:50.288Z] gatekeeper pr.merged: quality gate OK, merged PR #2
+[2026-12-22T10:22:56.526Z] gatekeeper pr.merged: quality gate OK, merged PR #1
+[2026-12-22T10:22:56.526Z] gatekeeper step.done: gatekeeper finished
+[2026-12-22T10:22:58.310Z] reporter step.start: reporter started
+[2026-12-22T10:22:58.313Z] reporter model.call: reporter used its deterministic fallback (cooldown)
+[2026-12-22T10:22:58.314Z] reporter report.written: morning report reports/2026-12-22.md (fallback)
+[2026-12-22T10:22:58.314Z] reporter step.done: reporter finished
+[2026-12-22T10:23:03.788Z] crew cycle.end: cycle 20261222T102234 succeeded
+[2026-12-22T10:23:03+00:00] shift cycle 1: exit code 0
