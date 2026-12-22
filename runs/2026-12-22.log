@@ -1,3 +1,6 @@
 {"ts": "2026-12-22T09:43:08.017Z", "agent": "operator", "event": "journal.reset", "issue": "AaKAP8kmS4BhAzsQjpLw", "summary": "AaKAP8kmS4BhAzsQjpLw attempts reset 2 -> 0 (failures came from a model-provider outage, not from the issue)"}
 {"ts": "2026-12-22T09:43:08.017Z", "agent": "operator", "event": "journal.reset", "issue": "AaKAP8kpS4BhAzsQjpLx", "summary": "AaKAP8kpS4BhAzsQjpLx attempts reset 2 -> 0 (failures came from a model-provider outage, not from the issue)"}
 {"ts":"2026-12-22T09:48:17.405Z","agent":"crew","event":"cycle.start","cycle":"20261222T094817","summary":"cycle 20261222T094817 started"}
+{"ts":"2026-12-22T09:48:18.981Z","agent":"scout","event":"step.start","summary":"scout started"}
+{"ts":"2026-12-22T09:48:19.328Z","agent":"scout","event":"issues.found","count":2,"mainGate":"OK","summary":"2 open issues, main quality gate OK"}
+{"ts":"2026-12-22T09:48:19.328Z","agent":"scout","event":"step.done","summary":"scout finished"}
