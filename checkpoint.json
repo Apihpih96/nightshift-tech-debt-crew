@@ -1,32 +1,35 @@
 {
   "cycleId": "20261222T094817",
   "workflowRunId": "workflow_run_5884f719-f8db-4f8d-a883-36dfa66d4b13",
-  "savedAt": "2026-12-22T09:54:10.695Z",
+  "savedAt": "2026-12-22T09:54:12.440Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_2193d145-666e-414d-a972-43d61cfe6a2c",
+    "id": "workflow_checkpoint_95056896-ec10-49fd-b019-a4a64381e682",
     "phase": "after_superstep",
-    "superstep": 3,
-    "createdAt": "2026-12-22T09:54:10.694Z",
+    "superstep": 4,
+    "createdAt": "2026-12-22T09:54:12.439Z",
     "completedNodeIds": [
       "input",
       "scout",
       "triage",
-      "fixer"
+      "fixer",
+      "gatekeeper"
     ],
     "scheduledNodeIds": [
       "input",
       "scout",
       "triage",
-      "fixer"
+      "fixer",
+      "gatekeeper"
     ],
     "matchedEdgeIds": [
       "input-scout",
       "scout-triage",
       "triage-fixer",
-      "fixer-gatekeeper"
+      "fixer-gatekeeper",
+      "gatekeeper-reporter"
     ],
     "nextNodeIds": [
-      "gatekeeper"
+      "reporter"
     ],
     "state": {
       "input": {
@@ -155,6 +158,19 @@
           },
           "metadata": {
             "durationMs": 288047
+          }
+        },
+        "gatekeeper": {
+          "id": "tool_call_b1347691-d994-4c55-8c83-0c95278ec9f8",
+          "name": "gatekeeper",
+          "ok": true,
+          "content": {
+            "opened": [],
+            "settled": [],
+            "waiting": []
+          },
+          "metadata": {
+            "durationMs": 252
           }
         }
       },
@@ -536,6 +552,65 @@
               "durationMs": 288047
             }
           }
+        },
+        {
+          "nodeId": "gatekeeper",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T09:54:12.186Z",
+          "endedAt": "2026-12-22T09:54:12.439Z",
+          "input": {
+            "id": "tool_call_0deeb32c-3009-456f-934e-0c83179ddb4e",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "status": "failed",
+                  "reason": "Tirion touched other files: rc/sample/inventory.mjs",
+                  "branch": "fix/AaKAP8kmS4BhAzsQjpLw"
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "status": "failed",
+                  "reason": "Tirion touched other files: rc/sample/orders.mjs",
+                  "branch": "fix/AaKAP8kpS4BhAzsQjpLx"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 288047
+            }
+          },
+          "output": {
+            "id": "tool_call_b1347691-d994-4c55-8c83-0c95278ec9f8",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "opened": [],
+              "settled": [],
+              "waiting": []
+            },
+            "metadata": {
+              "durationMs": 252
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b1347691-d994-4c55-8c83-0c95278ec9f8",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "opened": [],
+              "settled": [],
+              "waiting": []
+            },
+            "metadata": {
+              "durationMs": 252
+            }
+          },
+          "attempts": 1
         }
       ]
     },
