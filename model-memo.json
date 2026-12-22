@@ -29,7 +29,27 @@
       "value": {
         "markdown": "## Summary\nThe main quality gate is OK, but nothing was merged tonight. Two javascript:S7773 issues failed to auto-fix because Tirion exited with 1, and both were left alone after 2 attempts; triage ran by rules.\n\n## Merged\nNothing was merged tonight.\n\n## Needs you\nNothing is flagged as needing you.\n\n## What went wrong\n- AaKAP8kmS4BhAzsQjpLw (javascript:S7773) in src/sample/inventory.mjs:7 — the fix failed because Tirion exited with 1; no PR was opened and it gave up after 2 attempts.\n- AaKAP8kpS4BhAzsQjpLx (javascript:S7773) in src/sample/orders.mjs:15 — the fix failed because Tirion exited with 1; no PR was opened and it gave up after 2 attempts.\n\n## Restarts\nNo restarts occurred tonight.\n\n## Model use\n4 live model calls and 4 fallbacks; 0 responses reused. Tokens: 1633 in, 1141 out."
       }
+    },
+    "5b97be8e1c7cf10484a6d877": {
+      "savedAt": "2026-12-22T09:49:21.158Z",
+      "value": {
+        "verdicts": [
+          {
+            "key": "AaKAP8kmS4BhAzsQjpLw",
+            "verdict": "safe",
+            "risk": "low",
+            "reason": "Number.parseInt is the same function object as the global parseInt per spec, the radix is explicit, the shown function body has no shadowing, and the .mjs module already relies on the ES2015 Number.isNaN built-in.",
+            "fix_hint": "On line 7 replace `parseInt(text, 10)` with `Number.parseInt(text, 10)`."
+          },
+          {
+            "key": "AaKAP8kpS4BhAzsQjpLx",
+            "verdict": "safe",
+            "risk": "low",
+            "reason": "Number.parseFloat is the same function object as the global parseFloat per spec, the full function body shows no shadowing, and the .mjs environment (already using Number.isNaN) guarantees the built-in exists.",
+            "fix_hint": "On line 15 replace `parseFloat(...)` with `Number.parseFloat(...)`."
+          }
+        ]
+      }
     }
-  },
-  "cooldownUntil": "2026-12-21T03:20:03.218Z"
+  }
 }
