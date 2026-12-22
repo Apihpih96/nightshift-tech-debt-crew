@@ -75,6 +75,18 @@ Every agent appends timestamped JSON lines to `runs/<YYYY-MM-DD>.log` (UTC), for
 
 GitHub Actions is locked on this account by an unpaid billing balance, so the workflow above never got a runner. The 6-hour unattended run therefore runs in a private Kaggle CPU notebook ([`kaggle/shift.py`](kaggle/shift.py)) that does the same steps as the workflow: installs Node 22, Omega and Tirion, restores the `state` branch, runs one crew cycle every 30 minutes for 6 h 15 min, and after each cycle pushes the state and copies the run log to `runs/` on `main` (`runs/<day>.log` plus the notebook's own `runs/<day>-kaggle-shift-<id>.log`). The tokens come from Kaggle Secrets and are redacted from every log line. Nobody touches the process once it starts. Each cycle checks out the latest `main`, so when the first cycles showed the default free model (`nvidia/nemotron-3-ultra-550b-a55b:free`) failing upstream ("DEGRADED function cannot be invoked"), the default was switched to `z-ai/glm-5.3:free` on `main` and a later cycle picked it up (each cycle runs the `main` it checked out); the log shows both.
 
+
+### Results and what a human touched
+
+- **6-hour unattended run:** 13 cycles in 6.30 h (21 Dec 03:32 to 09:50 MYT), every cycle exit 0: [`runs/2026-12-20-kaggle-shift-20261220T193254Z.log`](runs/2026-12-20-kaggle-shift-20261220T193254Z.log).
+- **Pull-the-plug test:** SIGKILL in the middle of the Fixer, restart resumed at the Fixer, exit 0: [`runs/2026-12-21-kaggle-pull-the-plug-20261221T024723Z.log`](runs/2026-12-21-kaggle-pull-the-plug-20261221T024723Z.log), script [`kaggle/pull_the_plug.py`](kaggle/pull_the_plug.py).
+- **Tirion fixes merged on a green gate:** [PR #1](https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/1) (`Number.parseInt`) and [PR #2](https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/2) (`Number.parseFloat`), both javascript:S7773, merged by the Gatekeeper on 22 Dec after the SonarQube quality gate passed. Logs: `runs/2026-12-22-kaggle-fix-cycle-*.log`.
+
+Being honest about the manual steps:
+1. Both issues had used up their two attempts during the free-model outage in the 6-hour run, so their attempt counters were reset by hand on the `state` branch (logged as `journal.reset`).
+2. The first fix cycle exposed a path bug in the crew (`src/` became `rc/`); it was fixed by hand in `changedFiles()` with a test (commit 4b5221c).
+3. SonarQube Cloud did not analyse the two new PRs, so each was closed and reopened once to trigger analysis. The Gatekeeper does not handle a PR that is never analysed yet; that is the main known gap.
+
 ### Locally
 
 ```bash
