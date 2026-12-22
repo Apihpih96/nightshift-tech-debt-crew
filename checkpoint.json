@@ -1,32 +1,35 @@
 {
   "cycleId": "20261222T095748",
   "workflowRunId": "workflow_run_886b192b-5d6f-47ed-84ef-8c94145682c5",
-  "savedAt": "2026-12-22T10:06:10.799Z",
+  "savedAt": "2026-12-22T10:12:30.496Z",
   "checkpoint": {
-    "id": "workflow_checkpoint_b3ad8419-edc0-4b73-b9d6-023fa48c2a09",
+    "id": "workflow_checkpoint_0b678bdf-1baa-445b-9141-a3b0e01dc368",
     "phase": "after_superstep",
-    "superstep": 3,
-    "createdAt": "2026-12-22T10:06:10.798Z",
+    "superstep": 4,
+    "createdAt": "2026-12-22T10:12:30.495Z",
     "completedNodeIds": [
       "input",
       "scout",
       "triage",
-      "fixer"
+      "fixer",
+      "gatekeeper"
     ],
     "scheduledNodeIds": [
       "input",
       "scout",
       "triage",
-      "fixer"
+      "fixer",
+      "gatekeeper"
     ],
     "matchedEdgeIds": [
       "input-scout",
       "scout-triage",
       "triage-fixer",
-      "fixer-gatekeeper"
+      "fixer-gatekeeper",
+      "gatekeeper-reporter"
     ],
     "nextNodeIds": [
-      "gatekeeper"
+      "reporter"
     ],
     "state": {
       "input": {
@@ -161,6 +164,45 @@
           },
           "metadata": {
             "durationMs": 496835
+          }
+        },
+        "gatekeeper": {
+          "id": "tool_call_9821026d-8f95-4472-b918-4657116a9b71",
+          "name": "gatekeeper",
+          "ok": true,
+          "content": {
+            "opened": [
+              {
+                "key": "AaKAP8kmS4BhAzsQjpLw",
+                "pr": 1,
+                "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/1"
+              },
+              {
+                "key": "AaKAP8kpS4BhAzsQjpLx",
+                "pr": 2,
+                "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/2"
+              }
+            ],
+            "settled": [],
+            "waiting": [
+              {
+                "key": "AaKAP8kpS4BhAzsQjpLx",
+                "pr": 2,
+                "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/2",
+                "gate": "NONE",
+                "checks": "passed"
+              },
+              {
+                "key": "AaKAP8kmS4BhAzsQjpLw",
+                "pr": 1,
+                "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/1",
+                "gate": "NONE",
+                "checks": "passed"
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 378270
           }
         }
       },
@@ -554,6 +596,123 @@
               "durationMs": 496835
             }
           }
+        },
+        {
+          "nodeId": "gatekeeper",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T10:06:12.223Z",
+          "endedAt": "2026-12-22T10:12:30.494Z",
+          "input": {
+            "id": "tool_call_72d9ed5a-dc5b-4769-96b1-185d85f72112",
+            "name": "fixer",
+            "ok": true,
+            "content": {
+              "results": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "status": "pushed",
+                  "branch": "fix/AaKAP8kmS4BhAzsQjpLw",
+                  "rule": "javascript:S7773",
+                  "file": "src/sample/inventory.mjs",
+                  "line": 7,
+                  "message": "Prefer `Number.parseInt` over `parseInt`."
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "status": "pushed",
+                  "branch": "fix/AaKAP8kpS4BhAzsQjpLx",
+                  "rule": "javascript:S7773",
+                  "file": "src/sample/orders.mjs",
+                  "line": 15,
+                  "message": "Prefer `Number.parseFloat` over `parseFloat`."
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 496835
+            }
+          },
+          "output": {
+            "id": "tool_call_9821026d-8f95-4472-b918-4657116a9b71",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "opened": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "pr": 1,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/1"
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "pr": 2,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/2"
+                }
+              ],
+              "settled": [],
+              "waiting": [
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "pr": 2,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/2",
+                  "gate": "NONE",
+                  "checks": "passed"
+                },
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "pr": 1,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/1",
+                  "gate": "NONE",
+                  "checks": "passed"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 378270
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9821026d-8f95-4472-b918-4657116a9b71",
+            "name": "gatekeeper",
+            "ok": true,
+            "content": {
+              "opened": [
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "pr": 1,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/1"
+                },
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "pr": 2,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/2"
+                }
+              ],
+              "settled": [],
+              "waiting": [
+                {
+                  "key": "AaKAP8kpS4BhAzsQjpLx",
+                  "pr": 2,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/2",
+                  "gate": "NONE",
+                  "checks": "passed"
+                },
+                {
+                  "key": "AaKAP8kmS4BhAzsQjpLw",
+                  "pr": 1,
+                  "url": "https://github.com/Apihpih96/nightshift-tech-debt-crew/pull/1",
+                  "gate": "NONE",
+                  "checks": "passed"
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 378270
+            }
+          },
+          "attempts": 1
         }
       ]
     },
