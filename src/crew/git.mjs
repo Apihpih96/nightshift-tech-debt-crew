@@ -24,8 +24,12 @@ export function gitOrThrow(args, options = {}) {
   return result.stdout.trim();
 }
 
+// Porcelain lines start with a two-letter status that can begin with a space (" M file"), so the
+// output must not be trimmed before slicing off the status, or the first path loses a character.
 export function changedFiles(options = {}) {
-  return gitOrThrow(["status", "--porcelain"], options)
+  const result = git(["status", "--porcelain"], options);
+  if (!result.ok) throw new Error(`git status failed: ${(result.stderr || result.error || "").trim()}`);
+  return result.stdout
     .split("\n")
     .filter((line) => line.trim() !== "")
     .map((line) => line.slice(3).trim());
