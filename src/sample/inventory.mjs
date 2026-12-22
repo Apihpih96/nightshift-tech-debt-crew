@@ -4,7 +4,7 @@ import { readFileSync } from "fs";
 import { join } from "node:path";
 
 export function parseQuantity(text) {
-  var quantity = parseInt(text, 10);
+  var quantity = Number.parseInt(text, 10);
   return Number.isNaN(quantity) ? 0 : quantity;
 }
 
