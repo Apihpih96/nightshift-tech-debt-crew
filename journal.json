@@ -18,13 +18,13 @@
       "resetNote": "attempt counter reset by the operator on 2026-12-22: both failed Tirion tries (2026-12-21 cycles 1-2) happened while the nvidia nemotron-3-ultra free endpoint was degraded upstream; the crew now uses z-ai/glm-5.3:free"
     },
     "AaKAP8kpS4BhAzsQjpLx": {
-      "status": "failed",
-      "attempts": 1,
+      "status": "fixing",
+      "attempts": 2,
       "branch": "fix/AaKAP8kpS4BhAzsQjpLx",
       "rule": "javascript:S7773",
       "file": "src/sample/orders.mjs",
       "line": 15,
-      "updatedAt": "2026-12-22T09:54:09.272Z",
+      "updatedAt": "2026-12-22T10:02:29.820Z",
       "reason": "Tirion touched other files: rc/sample/orders.mjs",
       "previous": {
         "status": "failed",
