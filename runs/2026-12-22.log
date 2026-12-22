@@ -1,2 +1,23 @@
 {"ts": "2026-12-22T09:43:08.017Z", "agent": "operator", "event": "journal.reset", "issue": "AaKAP8kmS4BhAzsQjpLw", "summary": "AaKAP8kmS4BhAzsQjpLw attempts reset 2 -> 0 (failures came from a model-provider outage, not from the issue)"}
 {"ts": "2026-12-22T09:43:08.017Z", "agent": "operator", "event": "journal.reset", "issue": "AaKAP8kpS4BhAzsQjpLx", "summary": "AaKAP8kpS4BhAzsQjpLx attempts reset 2 -> 0 (failures came from a model-provider outage, not from the issue)"}
+{"ts":"2026-12-22T09:48:17.405Z","agent":"crew","event":"cycle.start","cycle":"20261222T094817","summary":"cycle 20261222T094817 started"}
+{"ts":"2026-12-22T09:48:18.981Z","agent":"scout","event":"step.start","summary":"scout started"}
+{"ts":"2026-12-22T09:48:19.328Z","agent":"scout","event":"issues.found","count":2,"mainGate":"OK","summary":"2 open issues, main quality gate OK"}
+{"ts":"2026-12-22T09:48:19.328Z","agent":"scout","event":"step.done","summary":"scout finished"}
+{"ts":"2026-12-22T09:48:20.866Z","agent":"triage","event":"step.start","summary":"triage started"}
+{"ts":"2026-12-22T09:49:21.157Z","agent":"triage","event":"model.call","model":"z-ai/glm-5.3:free","path":"model","attempt":1,"latencyMs":60281,"tokens":{"inputTokens":580,"outputTokens":203,"reasoningTokens":3931,"totalTokens":4714},"summary":"triage answered by z-ai/glm-5.3:free in 60281 ms"}
+{"ts":"2026-12-22T09:49:21.159Z","agent":"triage","event":"issues.sorted","path":"model","selected":["AaKAP8kmS4BhAzsQjpLw","AaKAP8kpS4BhAzsQjpLx"],"summary":"2 safe for Tirion, 0 deferred, 0 left for humans (model)"}
+{"ts":"2026-12-22T09:49:21.160Z","agent":"triage","event":"step.done","summary":"triage finished"}
+{"ts":"2026-12-22T09:49:22.647Z","agent":"fixer","event":"step.start","summary":"fixer started"}
+{"ts":"2026-12-22T09:49:24.361Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kmS4BhAzsQjpLw","rule":"javascript:S7773","file":"src/sample/inventory.mjs","line":7,"summary":"Tirion fixing javascript:S7773 at src/sample/inventory.mjs:7"}
+{"ts":"2026-12-22T09:51:24.894Z","agent":"fixer","event":"tirion.rejected","issue":"AaKAP8kmS4BhAzsQjpLw","summary":"Tirion touched other files: rc/sample/inventory.mjs"}
+{"ts":"2026-12-22T09:51:26.443Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kpS4BhAzsQjpLx","rule":"javascript:S7773","file":"src/sample/orders.mjs","line":15,"summary":"Tirion fixing javascript:S7773 at src/sample/orders.mjs:15"}
+{"ts":"2026-12-22T09:54:10.693Z","agent":"fixer","event":"tirion.rejected","issue":"AaKAP8kpS4BhAzsQjpLx","summary":"Tirion touched other files: rc/sample/orders.mjs"}
+{"ts":"2026-12-22T09:54:10.694Z","agent":"fixer","event":"step.done","summary":"fixer finished"}
+{"ts":"2026-12-22T09:54:12.187Z","agent":"gatekeeper","event":"step.start","summary":"gatekeeper started"}
+{"ts":"2026-12-22T09:54:12.438Z","agent":"gatekeeper","event":"step.done","summary":"gatekeeper finished"}
+{"ts":"2026-12-22T09:54:13.827Z","agent":"reporter","event":"step.start","summary":"reporter started"}
+{"ts":"2026-12-22T09:54:44.700Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"model","attempt":1,"latencyMs":30869,"tokens":{"inputTokens":411,"outputTokens":232,"reasoningTokens":1574,"totalTokens":2217},"summary":"reporter answered by z-ai/glm-5.3:free in 30869 ms"}
+{"ts":"2026-12-22T09:54:44.701Z","agent":"reporter","event":"report.written","file":"reports/2026-12-22.md","path":"model","summary":"morning report reports/2026-12-22.md (model)"}
+{"ts":"2026-12-22T09:54:44.701Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
+{"ts":"2026-12-22T09:54:49.269Z","agent":"crew","event":"cycle.end","cycle":"20261222T094817","status":"succeeded","summary":"cycle 20261222T094817 succeeded"}
