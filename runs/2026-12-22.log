@@ -21,3 +21,29 @@
 {"ts":"2026-12-22T09:54:44.701Z","agent":"reporter","event":"report.written","file":"reports/2026-12-22.md","path":"model","summary":"morning report reports/2026-12-22.md (model)"}
 {"ts":"2026-12-22T09:54:44.701Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
 {"ts":"2026-12-22T09:54:49.269Z","agent":"crew","event":"cycle.end","cycle":"20261222T094817","status":"succeeded","summary":"cycle 20261222T094817 succeeded"}
+{"ts":"2026-12-22T09:57:48.410Z","agent":"crew","event":"cycle.start","cycle":"20261222T095748","summary":"cycle 20261222T095748 started"}
+{"ts":"2026-12-22T09:57:50.270Z","agent":"scout","event":"step.start","summary":"scout started"}
+{"ts":"2026-12-22T09:57:50.856Z","agent":"scout","event":"issues.found","count":2,"mainGate":"OK","summary":"2 open issues, main quality gate OK"}
+{"ts":"2026-12-22T09:57:50.857Z","agent":"scout","event":"step.done","summary":"scout finished"}
+{"ts":"2026-12-22T09:57:52.439Z","agent":"triage","event":"step.start","summary":"triage started"}
+{"ts":"2026-12-22T09:57:52.442Z","agent":"triage","event":"model.call","model":"z-ai/glm-5.3:free","path":"memo","latencyMs":0,"summary":"triage reused its answer for the same input (no model call)"}
+{"ts":"2026-12-22T09:57:52.443Z","agent":"triage","event":"issues.sorted","path":"memo","selected":["AaKAP8kmS4BhAzsQjpLw","AaKAP8kpS4BhAzsQjpLx"],"summary":"2 safe for Tirion, 0 deferred, 0 left for humans (memo)"}
+{"ts":"2026-12-22T09:57:52.444Z","agent":"triage","event":"step.done","summary":"triage finished"}
+{"ts":"2026-12-22T09:57:53.963Z","agent":"fixer","event":"step.start","summary":"fixer started"}
+{"ts":"2026-12-22T09:57:55.551Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kmS4BhAzsQjpLw","rule":"javascript:S7773","file":"src/sample/inventory.mjs","line":7,"summary":"Tirion fixing javascript:S7773 at src/sample/inventory.mjs:7"}
+{"ts":"2026-12-22T10:02:29.301Z","agent":"fixer","event":"tirion.pushed","issue":"AaKAP8kmS4BhAzsQjpLw","branch":"fix/AaKAP8kmS4BhAzsQjpLw","summary":"pushed fix/AaKAP8kmS4BhAzsQjpLw"}
+{"ts":"2026-12-22T10:02:31.345Z","agent":"fixer","event":"tirion.start","issue":"AaKAP8kpS4BhAzsQjpLx","rule":"javascript:S7773","file":"src/sample/orders.mjs","line":15,"summary":"Tirion fixing javascript:S7773 at src/sample/orders.mjs:15"}
+{"ts":"2026-12-22T10:06:10.508Z","agent":"fixer","event":"tirion.pushed","issue":"AaKAP8kpS4BhAzsQjpLx","branch":"fix/AaKAP8kpS4BhAzsQjpLx","summary":"pushed fix/AaKAP8kpS4BhAzsQjpLx"}
+{"ts":"2026-12-22T10:06:10.798Z","agent":"fixer","event":"step.done","summary":"fixer finished"}
+{"ts":"2026-12-22T10:06:12.224Z","agent":"gatekeeper","event":"step.start","summary":"gatekeeper started"}
+{"ts":"2026-12-22T10:06:14.923Z","agent":"gatekeeper","event":"pr.opened","issue":"AaKAP8kmS4BhAzsQjpLw","pr":1,"summary":"PR #1 for fix/AaKAP8kmS4BhAzsQjpLw"}
+{"ts":"2026-12-22T10:06:17.516Z","agent":"gatekeeper","event":"pr.opened","issue":"AaKAP8kpS4BhAzsQjpLx","pr":2,"summary":"PR #2 for fix/AaKAP8kpS4BhAzsQjpLx"}
+{"ts":"2026-12-22T10:12:30.493Z","agent":"gatekeeper","event":"pr.waiting","issue":"AaKAP8kpS4BhAzsQjpLx","pr":2,"summary":"PR #2 still waiting (gate NONE, checks passed)"}
+{"ts":"2026-12-22T10:12:30.493Z","agent":"gatekeeper","event":"pr.waiting","issue":"AaKAP8kmS4BhAzsQjpLw","pr":1,"summary":"PR #1 still waiting (gate NONE, checks passed)"}
+{"ts":"2026-12-22T10:12:30.493Z","agent":"gatekeeper","event":"step.done","summary":"gatekeeper finished"}
+{"ts":"2026-12-22T10:12:32.131Z","agent":"reporter","event":"step.start","summary":"reporter started"}
+{"ts":"2026-12-22T10:12:40.357Z","agent":"reporter","event":"model.error","model":"z-ai/glm-5.3:free","attempt":1,"reason":"rate_limited","error":"Model provider openrouter:z-ai/glm-5.3:free failed: 429 {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok\",\"provider_name\":\"Decart\",\"is_byok\":false,\"provider_error_code\":\"overloaded\",\"limit_source\":\"upstream_provider_shared_pool\",\"remedy_hint\":\"Retry shortly, add your own provider key to use your own limits (https://openrouter.ai/workspaces/default/byok), or route to another provider with provi","latencyMs":8203,"summary":"reporter model attempt 1 failed: rate_limited"}
+{"ts":"2026-12-22T10:12:40.358Z","agent":"reporter","event":"model.call","model":"z-ai/glm-5.3:free","path":"fallback","reason":"rate_limited","summary":"reporter used its deterministic fallback (rate_limited)"}
+{"ts":"2026-12-22T10:12:40.359Z","agent":"reporter","event":"report.written","file":"reports/2026-12-22.md","path":"fallback","summary":"morning report reports/2026-12-22.md (fallback)"}
+{"ts":"2026-12-22T10:12:40.359Z","agent":"reporter","event":"step.done","summary":"reporter finished"}
+{"ts":"2026-12-22T10:12:44.552Z","agent":"crew","event":"cycle.end","cycle":"20261222T095748","status":"succeeded","summary":"cycle 20261222T095748 succeeded"}

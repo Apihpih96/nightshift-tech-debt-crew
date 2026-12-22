@@ -8,3 +8,32 @@
 [2026-12-22T09:57:43+00:00]       Your branch is up to date with 'origin/state'.
 [2026-12-22T09:57:43+00:00]       
 [2026-12-22T09:57:43+00:00]       nothing to commit, working tree clean
+[2026-12-22T09:57:45+00:00] shift published run log to main (start)
+[2026-12-22T09:57:45+00:00] shift cycle 1: npm run crew
+[2026-12-22T09:57:48.410Z] crew cycle.start: cycle 20261222T095748 started
+[2026-12-22T09:57:50.270Z] scout step.start: scout started
+[2026-12-22T09:57:50.856Z] scout issues.found: 2 open issues, main quality gate OK
+[2026-12-22T09:57:50.857Z] scout step.done: scout finished
+[2026-12-22T09:57:52.439Z] triage step.start: triage started
+[2026-12-22T09:57:52.442Z] triage model.call: triage reused its answer for the same input (no model call)
+[2026-12-22T09:57:52.443Z] triage issues.sorted: 2 safe for Tirion, 0 deferred, 0 left for humans (memo)
+[2026-12-22T09:57:52.444Z] triage step.done: triage finished
+[2026-12-22T09:57:53.963Z] fixer step.start: fixer started
+[2026-12-22T09:57:55.551Z] fixer tirion.start: Tirion fixing javascript:S7773 at src/sample/inventory.mjs:7
+[2026-12-22T10:02:29.301Z] fixer tirion.pushed: pushed fix/AaKAP8kmS4BhAzsQjpLw
+[2026-12-22T10:02:31.345Z] fixer tirion.start: Tirion fixing javascript:S7773 at src/sample/orders.mjs:15
+[2026-12-22T10:06:10.508Z] fixer tirion.pushed: pushed fix/AaKAP8kpS4BhAzsQjpLx
+[2026-12-22T10:06:10.798Z] fixer step.done: fixer finished
+[2026-12-22T10:06:12.224Z] gatekeeper step.start: gatekeeper started
+[2026-12-22T10:06:14.923Z] gatekeeper pr.opened: PR #1 for fix/AaKAP8kmS4BhAzsQjpLw
+[2026-12-22T10:06:17.516Z] gatekeeper pr.opened: PR #2 for fix/AaKAP8kpS4BhAzsQjpLx
+[2026-12-22T10:12:30.493Z] gatekeeper pr.waiting: PR #2 still waiting (gate NONE, checks passed)
+[2026-12-22T10:12:30.493Z] gatekeeper pr.waiting: PR #1 still waiting (gate NONE, checks passed)
+[2026-12-22T10:12:30.493Z] gatekeeper step.done: gatekeeper finished
+[2026-12-22T10:12:32.131Z] reporter step.start: reporter started
+[2026-12-22T10:12:40.357Z] reporter model.error: reporter model attempt 1 failed: rate_limited
+[2026-12-22T10:12:40.358Z] reporter model.call: reporter used its deterministic fallback (rate_limited)
+[2026-12-22T10:12:40.359Z] reporter report.written: morning report reports/2026-12-22.md (fallback)
+[2026-12-22T10:12:40.359Z] reporter step.done: reporter finished
+[2026-12-22T10:12:44.552Z] crew cycle.end: cycle 20261222T095748 succeeded
+[2026-12-22T10:12:44+00:00] shift cycle 1: exit code 0
